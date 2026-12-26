@@ -1,0 +1,22 @@
+{
+ "name": "Camera steps",
+ "short_name": "Camera steps",
+ "description": "iPhone Camera, one step at a time",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#3a1f52",
+ "theme_color": "#3a1f52",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

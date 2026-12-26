@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Camera steps</title>
+<meta name="claude:search" content="A phone friendly step by step guide to the iPhone's own Camera app for beginners. Pick what you are photographing, such as a sunset, food, children or the moon, and practise each tap, hold and slide on a drawn camera screen, one step at a time, with a one picture summary at the end. Includes a one time setup, what the iPhone changes back by itself, an iPhone model picker and exact values for experts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a1f52"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Camera steps"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15131a);--ink:light-dark(#1b1822,#f4f1f8);--soft:light-dark(#5d5868,#b9b3c6);--line:light-dark(#e4e1ea,#35313f);--panel:light-dark(#f5f3f8,#211e29);--deep:light-dark(#3a1f52,#cdb2ea);--on:light-dark(#fff,#1b1822);--sun:#ffcc00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,8.6vw,46px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}h2{font-size:24px;line-height:1.2}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--deep)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{background:#3a1f52;color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 0 22px}
+header input{width:100%;height:54px;border:0;border-radius:14px;background:#fff;color:#1b1822;padding:0 16px;font-size:18px;margin-top:18px}
+header :focus-visible{outline-color:var(--sun)}
+.once{display:flex;align-items:center;gap:14px;background:var(--sun);color:#1b1822;border-radius:16px;padding:14px 16px;margin-top:18px;text-decoration:none;font-weight:600}
+.once span{flex:1}.once small{display:block;font-size:16px;font-weight:400}
+section{padding:22px 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:14px}
+.sm .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.sm .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tile{text-decoration:none;color:var(--ink);font-weight:600;line-height:1.22}.sm .tile{font-size:16px;font-weight:500}
+.tile svg{display:block;width:100%;border-radius:18px;margin-bottom:7px}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.rows a::after{content:"";width:10px;height:10px;border:solid var(--deep);border-width:3px 3px 0 0;transform:rotate(45deg);margin-right:4px}
+.pick{display:block;margin-top:18px;color:var(--soft);font-size:16px}
+.pick select{display:block;width:100%;max-width:420px;height:52px;margin-top:6px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0 14px;font-size:18px}
+footer{color:var(--soft);font-size:15px;padding:18px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+/* one scene */
+.bar{display:flex;align-items:center;gap:6px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.bar a{display:flex;align-items:center;min-height:48px;min-width:44px}.bar h1{font-size:20px;letter-spacing:0;line-height:1.2;flex:1}
+.dots{display:flex;gap:5px;padding:2px 0 10px}.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--deep)}
+.one{max-width:460px}
+.stage{display:block;margin:0 auto;height:calc(100svh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:300px;max-height:700px;max-width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage.art{border-radius:24px;aspect-ratio:1;height:auto;width:min(100%,calc(100svh - 330px));min-width:240px}
+.say{padding:12px 0 110px;text-align:center}.say h2{font-size:26px;text-wrap:balance}.say p{color:var(--soft);margin-top:5px;text-wrap:balance}
+.say .ok{color:light-dark(#14702f,#8be0a4);font-weight:700}
+.nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.nav .w{display:flex;gap:10px;max-width:496px}
+.btn{flex:1;min-height:54px;border:0;border-radius:16px;background:var(--panel);font-weight:600;font-size:19px;display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.btn.go{flex:2;background:var(--deep);color:var(--on)}
+ol.all{list-style:none;padding:0;margin:14px 0 0;text-align:left;display:grid;gap:10px}ol.all li{display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:19px;line-height:1.35;align-items:start}
+ol.all b{width:32px;height:32px;border-radius:50%;background:var(--sun);color:#1b1822;display:grid;place-items:center;font-size:17px}ol.all small{display:block;color:var(--soft);font-size:16px}
+.note{background:var(--panel);border-radius:16px;padding:14px 16px;text-align:left;margin-top:14px}.note b{display:block}.say .note p{color:var(--ink);margin:0;text-wrap:wrap}
+details{text-align:left;border-top:1px solid var(--line);margin-top:18px}summary{padding:14px 0;font-weight:600}
+dl{display:grid;grid-template-columns:110px 1fr;margin:0}dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}
+.fig{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:12px 14px;margin-top:8px}.fig span{flex:1}
+.fig i{width:52px;height:32px;border-radius:16px;background:light-dark(#d6d2dd,#4a4556);position:relative;flex:none}.fig i::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px}.fig i.on{background:#34c759}.fig i.on::after{left:23px}
+.item{padding:18px 0;border-bottom:1px solid var(--line)}.item>label{display:grid;grid-template-columns:32px 1fr;gap:12px;font-weight:600;font-size:20px;cursor:pointer}.item input{width:28px;height:28px;margin:0;accent-color:light-dark(#3a1f52,#cdb2ea)}.item p{color:var(--soft);margin-top:4px}
+.back2{display:grid;gap:0;margin-top:12px}.back2 div{padding:13px 0;border-bottom:1px solid var(--line)}.back2 b{display:block}
+.pulse{animation:pu 1.4s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style></head><body>
+<div id="home"><header><div class="w"><h1>What are you photographing?</h1>
+<label><input id="find" type="search" placeholder="Try moon, food or kids" aria-label="Find a scene" autocomplete="off"></label></div></header>
+<main class="w">
+<a class="once" id="once" href="#start"><span>Do this once first<small>Four small settings, then you're ready.</small></span></a>
+<section id="most"><h2>Most used</h2><div class="tiles" id="common"></div></section>
+<div id="groups" class="sm"></div>
+<p id="none" hidden style="padding:28px 0;color:var(--soft)">Nothing matches that. Try a simpler word, like night or water.</p>
+<section id="more"><h2>Good to know</h2><div class="rows"><a href="#start">Do this once</a><a href="#changes">What the iPhone changes back</a><a href="#different">My screen looks different</a><a href="#save" id="saverow" hidden>Keep this on the phone, no internet needed</a></div>
+<label class="pick">Which iPhone?<select id="model"></select></label></section>
+<footer><p id="saved" hidden>Saved on this phone. It works with no internet.</p><p>Drawn from Apple's own guide for iOS 27. Not yet tried on a real iPhone 15.</p></footer></main></div>
+<div id="view" hidden></div>
+<script>{
+// Small drawings, 100 by 100. The phone picture shows the middle 75 units of the width.
+const A=(()=>{let u=0;
+const bg=(a,b,at=100)=>{const i="g"+(++u);return `<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="${at}%" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${i})"/>`};
+const c=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const r=(x,y,w,h,f,q=0,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" opacity="${o}"/>`;
+const p=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+const l=(d,s,w=1.5,o=1)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const el=(x,y,a,b,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" opacity="${o}"/>`;
+const cloud=(x,y,s,f="#fff",o=1)=>c(x,y,6*s,f,o)+c(x+8*s,y-3*s,8*s,f,o)+c(x+17*s,y,6*s,f,o)+r(x-5*s,y,27*s,6*s,f,3*s,o);
+// bust: head centre x,y and scale
+const bust=(x,y,s,skin="#b97a56",hair="#2b1c18",top="#d9483b")=>p(`M${x-17*s} ${y+44*s}q0 -24 ${17*s} -${24*s}q${17*s} 0 ${17*s} ${24*s}z`,top)+r(x-4*s,y+8*s,8*s,14*s,skin,3*s)+el(x,y,10*s,12.5*s,skin)+p(`M${x-11*s} ${y}q-1 -${15*s} ${11*s} -${15*s}q${12*s} 0 ${11*s} ${15*s}q-3 -${8*s} -${11*s} -${8*s}q-${8*s} 0 -${11*s} ${8*s}z`,hair)+c(x-4*s,y+1*s,1.2*s,"#1a1210")+c(x+4*s,y+1*s,1.2*s,"#1a1210")+l(`M${x-3.5*s} ${y+6*s}q${3.5*s} ${3*s} ${7*s} 0`,"#5d2f22",1*s);
+// standing figure
+const fig=(x,y,s,f="#d9483b",h="#b97a56",lg="#2c3350")=>c(x,y,3.6*s,h)+p(`M${x-4.5*s} ${y+4.5*s}h${9*s}l${1*s} ${14*s}h-${11*s}z`,f)+r(x-3.6*s,y+18*s,3*s,13*s,lg)+r(x+.6*s,y+18*s,3*s,13*s,lg);
+const tree=(x,y,s,f)=>r(x-1.5*s,y,3*s,14*s,"#5a3b28")+c(x,y-4*s,9*s,f)+c(x-6*s,y+1*s,6*s,f)+c(x+6*s,y+1*s,6*s,f);
+const pine=(x,y,s,f)=>p(`M${x} ${y-22*s}l${9*s} ${15*s}h-${4*s}l${7*s} ${13*s}h-${24*s}l${7*s} -${13*s}h-${4*s}z`,f)+r(x-1.3*s,y+6*s,2.6*s,6*s,"#4a3020");
+const flame=(x,y,s)=>c(x,y-4*s,11*s,"#ffb52e",.22)+p(`M${x} ${y-12*s}q${6*s} ${8*s} 0 ${13*s}q-${6*s} -${5*s} 0 -${13*s}z`,"#ffc83d")+p(`M${x} ${y-6*s}q${2.6*s} ${4*s} 0 ${7*s}q-${2.6*s} -${3*s} 0 -${7*s}z`,"#fff3c4");
+const burst=(x,y,R,f,n=12)=>Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n;return l(`M${x+Math.cos(a)*R*.3} ${y+Math.sin(a)*R*.3}L${x+Math.cos(a)*R} ${y+Math.sin(a)*R}`,f,1.3)}).join("");
+const win=(x,y,w,h,f="#cfe9f7")=>r(x-2,y-2,w+4,h+4,"#fff",1)+r(x,y,w,h,f)+r(x+w/2-.8,y,1.6,h,"#fff")+r(x,y+h/2-.8,w,1.6,"#fff");
+const city=(f,lit)=>[[0,52,16],[14,38,14],[26,58,13],[38,30,15],[52,48,13],[63,40,14],[76,54,12],[87,44,14]].map(([x,y,w],i)=>r(x,y,w,100-y,f)+(lit?[0,1,2,3,4].map(k=>r(x+2+(i+k)%2*5,y+5+k*8,3,3.4,lit,0,(i*3+k)%4?1:.25)).join(""):"")).join("");
+const stars=(n=26)=>Array.from({length:n},(_,i)=>c((i*37+11)%100,(i*53+7)%74,i%5?.7:1.3,"#fff",.9)).join("");
+const road=(f="#4a4d57",m="#ffe17a")=>p("M38 100L48 56h4L62 100z",f)+l("M50 60v5M50 71v7M50 84v10",m,1.4);
+const R={
+sunset:()=>bg("#3d3a7c","#ff9a4d",68)+c(46,58,13,"#ffe08a")+c(46,58,20,"#ffd06a",.3)+r(0,64,100,36,"#6d3a5e")+[68,74,81,89].map((y,i)=>r(38-i*3,y,16+i*6,2,"#ffc46b",1,.8)).join("")+p("M66 66q8 -34 9 -40q1 8 -3 40z","#241a2b")+p("M75 28q-12 -4 -17 5q9 -2 17 -5zM75 28q12 -5 17 4q-9 -2 -17 -4zM75 28q-2 -9 -11 -10q5 5 11 10zM75 28q5 -9 13 -8q-6 4 -13 8z","#241a2b"),
+golden:()=>bg("#ffd98a","#f5a34a")+c(80,30,11,"#fff2c0")+c(80,30,20,"#fff2c0",.35)+p("M0 74q30 -12 100 -4v30h-100z","#8c5a2b")+fig(40,46,1.05,"#fff4dc","#a5683f")+p("M40 80l-24 12h8z","#5c3818",.5),
+sky:()=>bg("#1f7fd6","#8fd0f7")+cloud(24,32,1.3)+cloud(58,54,1,"#fff",.9)+p("M0 88q30 -8 60 -2t40 -2v16h-100z","#3f8f4d"),
+moon:()=>bg("#141b3c","#40467c")+c(62,30,11,"#e6e4d6")+c(58,27,2.4,"#bdbbac")+c(66,33,3,"#bdbbac")+c(63,24,1.6,"#bdbbac")+p("M0 100V72h16V60h12v12h14v-6h10v34z","#0c1026")+r(19,66,3,4,"#ffd46b")+pine(72,86,1.1,"#0c1026"),
+stars:()=>bg("#070b24","#2a2c63")+p("M20 0q34 40 46 90h16q-10 -56 -40 -90z","#8b86d8",.22)+stars(34)+p("M0 88l24 -22l18 16l22 -26l36 32v12h-100z","#05071a"),
+rainbow:()=>bg("#7fa9c9","#cfe2ec")+["#e2483d","#f59a35","#f9da4b","#4fb35a","#3f86d6","#7a55b8"].map((f,i)=>`<circle cx="50" cy="86" r="${50-i*3.4}" fill="none" stroke="${f}" stroke-width="3.5"/>`).join("")+p("M0 82q40 -12 100 0v18h-100z","#4c9a54")+r(66,70,12,12,"#f3efe4")+p("M64 71l8 -7l8 7z","#b9473a"),
+bolt:()=>bg("#23263f","#565a86")+cloud(20,20,1.9,"#3a3d5e")+cloud(54,26,1.5,"#474a70")+p("M52 30l-12 26h9l-7 24l20 -32h-10l8 -18z","#fff2a8")+r(0,86,100,14,"#14162a")+r(14,76,10,12,"#14162a")+r(70,72,12,16,"#14162a"),
+peaks:()=>bg("#7cc2ee","#dff1fa")+p("M-4 80L28 34l16 22l16 -30l44 54z","#5b7596")+p("M60 26l-8 15l6 -2l4 5l5 -5l4 3z","#fff")+p("M28 34l-7 10l5 -1l3 3l5 -4z","#fff")+p("M0 82q30 -16 100 -4v22h-100z","#3f8a4a")+fig(38,62,.6,"#e2483d"),
+beach:()=>bg("#54b4e6","#bfe8f6",60)+r(0,46,100,24,"#1f8fb5")+l("M0 66q12 -4 25 0t25 0t25 0t25 0","#fff",2)+r(0,70,100,30,"#f0d49a")+l("M80 88L70 48","#8a5a35",1.6)+p("M54 54q12 -18 32 -8z","#e2483d")+p("M65 49q4 -8 8 -7l3 5z","#fff"),
+fall:()=>bg("#a9d8d0","#d8efe8")+r(0,18,34,82,"#4d6b57")+r(66,18,34,82,"#4d6b57")+r(34,24,32,58,"#e9f7fa")+l("M40 26v54M47 24v58M55 26v54M61 24v56","#a9d3df",1.6)+el(50,84,34,10,"#cdebf0")+p("M0 90q50 -10 100 0v10h-100z","#2f8ba0")+c(20,86,8,"#38483e")+c(82,88,9,"#38483e")+tree(12,20,1,"#2f7a45")+tree(88,18,1,"#2f7a45"),
+lake:()=>bg("#9fd3ee","#eef7f7",50)+p("M0 50L26 24l14 14l18 -22l42 34z","#4d6c8d")+r(0,50,100,50,"#5fa3bd")+p("M0 50L26 76l14 -14l18 22l42 -34z","#3f6480",.75)+l("M10 60h22M58 70h26M28 86h30","#d8eef4",1.2,.7)+l("M0 50h100","#e8f5f2",1.4),
+forest:()=>bg("#bfd9a4","#5c8a4d")+[[8,.9],[26,.7],[74,.75],[94,.95]].map(([x,s])=>r(x-3*s,0,6*s,84,"#5d442f")).join("")+p("M40 100q10 -30 6 -50h8q0 22 12 50z","#d9c08a")+c(14,8,20,"#3e7a3f",.9)+c(84,6,24,"#3e7a3f",.9)+c(48,-4,18,"#4d8f48",.9)+p("M0 86q24 -8 40 2v12h-40zM100 84q-24 -6 -36 6v10h36z","#396f3a")+fig(50,52,.7,"#f2b632"),
+flower:()=>bg("#2f6b45","#1f4a33")+l("M50 52q3 24 -2 50","#5fa757",3)+el(38,80,10,4,"#5fa757")+Array.from({length:9},(_,i)=>`<ellipse cx="50" cy="30" rx="7" ry="15" fill="${i%2?"#ff7aa8":"#ff5b93"}" transform="rotate(${i*40} 50 45)"/>`).join("")+c(50,45,8,"#ffd24a"),
+rain:()=>bg("#55657d","#8fa0b3")+Array.from({length:22},(_,i)=>l(`M${(i*29)%100} ${(i*17)%80}l-2 7`,"#dbe7f2",1,.7)).join("")+r(0,78,100,22,"#3d4a5e")+p("M28 48q22 -26 44 0z","#f2b632")+l("M50 32v30","#27303f",1.4)+fig(50,52,.8,"#e2483d")+el(50,90,22,4,"#f2b632",.4),
+fog:()=>bg("#dfe5e8","#c3cdd2")+pine(20,64,1.3,"#b4c1c6")+pine(80,60,1.5,"#b4c1c6")+pine(50,70,1.5,"#4f6168")+r(0,70,100,10,"#e6ebed",5,.85)+r(-10,54,70,6,"#e6ebed",3,.6)+r(0,82,100,18,"#dbe2e5"),
+snow:()=>bg("#8fc3e6","#e6f2f9")+pine(18,66,1.3,"#3d6b5a")+pine(82,62,1.5,"#3d6b5a")+p("M0 74q40 -14 100 0v26h-100z","#dbe9f2")+c(50,74,12,"#fff")+c(50,56,8.5,"#fff")+r(43,62,14,3.4,"#e2483d",1.5)+c(47,55,1,"#222")+c(53,55,1,"#222")+p("M50 57l7 1.5l-7 1z","#f0862e")+Array.from({length:14},(_,i)=>c((i*41)%100,(i*23)%60,1.2,"#fff")).join(""),
+trail:()=>bg("#8accef","#e3f3f7",50)+p("M0 56l30 -26l22 20l20 -14l28 20v44h-100z","#6f8f74")+p("M0 64q50 -12 100 0v36h-100z","#57904d")+p("M30 100q22 -20 14 -40h8q10 20 20 40z","#e0c28e")+fig(49,42,.9,"#e2483d")+r(45,46,8,9,"#2c4f8c",2),
+camp:()=>bg("#1f2a5c","#e98a5a",74)+stars(12)+p("M0 74l24 -18l22 14l26 -20l28 22v28h-100z","#25304f")+r(0,80,100,20,"#1c2338")+p("M28 84L50 50l22 34z","#ffb648")+p("M44 84l6 -20l6 20z","#7a3e1d")+l("M50 50v-4","#ffb648",1.4),
+car:()=>bg("#8fd0f2","#dff2f8",50)+p("M0 60l24 -18l20 12l22 -18l34 24v14h-100z","#6e97a8")+r(0,66,100,14,"#7fb069")+r(0,0,100,9,"#2a2d36")+r(0,0,15,100,"#2a2d36")+r(85,0,15,100,"#2a2d36")+r(0,64,100,36,"#2a2d36")+r(10,72,40,5,"#454954",2.5)+c(80,80,6,"#454954")+l("M14 60L30 12M22 60L38 12","#fff",2,.14),
+road:()=>bg("#6bb8e8","#fbe2b8",60)+p("M0 58l30 -16l26 14l44 -18v22h-100z","#8a7e9b")+r(0,58,100,42,"#c99f63")+road()+r(60,60,24,9,"#e2483d",2)+p("M64 60l4 -7h12l4 7z","#b9382f")+c(66,70,3,"#22242b")+c(79,70,3,"#22242b"),
+rainglass:()=>bg("#28324f","#4a5272")+c(24,40,9,"#ff8a4a",.6)+c(70,30,11,"#ffd05a",.6)+c(56,64,8,"#58c1ff",.5)+c(84,66,9,"#ff5d6e",.5)+c(34,76,7,"#7df0a4",.4)+[[45,45,4],[30,24,2.4],[60,48,2.6],[74,56,3],[22,60,2.6],[50,22,2],[64,80,3.4],[38,64,2],[80,20,2],[48,88,2.4]].map(([x,y,s])=>el(x,y,s,s*1.3,"#dcebf7",.85)+c(x-s*.3,y-s*.4,s*.3,"#fff")).join(""),
+face:()=>bg("#7fb77a","#4c8a58")+c(16,20,14,"#a8d59a",.5)+c(84,30,18,"#a8d59a",.5)+bust(50,42,1.35,"#c08457","#2b1c18","#f4f1ea"),
+windowface:()=>r(0,0,100,100,"#d8c7b3")+win(4,14,28,46)+p("M32 14l40 86h-60z","#fff",.18)+bust(58,44,1.3,"#b97a56","#20151a","#2f7d8c"),
+group:()=>bg("#9ad3ee","#e6f4ee",60)+r(0,72,100,28,"#6aa85a")+[[26,40,"#f2b632"],[42,36,"#2f7d8c"],[58,37,"#8f4fa3"],[74,40,"#e2483d"]].map(([x,y,f],i)=>fig(x,y,1.25,f,["#b97a56","#8d5a3b","#d09a72","#a76a48"][i])).join("")+[[34,58,"#fff4dc"],[50,56,"#e87aa0"],[66,58,"#3f86d6"]].map(([x,y,f],i)=>fig(x,y,1.15,f,["#c08457","#a76a48","#8d5a3b"][i],"#3a3450")).join(""),
+selfie:()=>bg("#ffd9a8","#ff9f7a")+c(78,20,9,"#fff2c0")+p("M68 100q16 -20 24 -44l8 4v40z","#c08457")+bust(46,42,1.5,"#c08457","#3a201a","#3f86d6"),
+backlit:()=>r(0,0,100,100,"#8a7560")+r(14,6,72,72,"#fffbe9")+r(48,6,3,72,"#d9cfae")+r(14,40,72,3,"#d9cfae")+c(50,40,34,"#fff6c9",.5)+bust(50,42,1.3,"#5a3a2a","#17100f","#3b3142"),
+kid:()=>bg("#a7def0","#eaf7ec",60)+r(0,74,100,26,"#79b85e")+l("M50 56l-12 -10M50 56l13 -11","#c08457",4)+fig(50,42,1.35,"#f2b632","#c08457","#3f86d6")+c(76,28,9,"#e2483d")+l("M76 37q-4 8 -14 8","#fff",.9)+c(22,82,6,"#fff")+c(22,82,2.4,"#3f86d6"),
+dance:()=>bg("#4b1f5c","#a32d63")+p("M20 0l22 80h-40zM80 0l-22 80h40z","#ffd46b",.18)+p("M50 52l-24 32h48z","#f2b632")+l("M32 78l6 4l6 -4l6 4l6 -4l6 4l6 -4","#e2483d",2)+r(44,40,12,14,"#e2483d",3)+l("M46 43l-14 -12M54 43l14 -14","#b97a56",3.4)+c(50,32,6,"#b97a56")+p("M44 31q0 -8 6 -8t6 8q-6 -5 -12 0z","#1d1218")+Array.from({length:10},(_,i)=>c((i*31)%100,(i*19)%50,1.1,"#ffe9a8")).join(""),
+candid:()=>bg("#f3d9b6","#e6b98a")+bust(36,42,1.15,"#b97a56","#241619","#2f7d8c")+bust(64,42,1.15,"#d09a72","#4a261c","#e87aa0"),
+dog:()=>r(0,0,100,100,"#e9d3b3")+r(0,78,100,22,"#b98a5c")+p("M30 100q0 -30 20 -30t20 30z","#c98a4b")+el(50,46,20,19,"#c98a4b")+p("M32 38q-12 2 -10 24q10 0 14 -14zM68 38q12 2 10 24q-10 0 -14 -14z","#8a562c")+el(50,56,10,8,"#f3e2c8")+c(42,43,2.6,"#1c1412")+c(58,43,2.6,"#1c1412")+c(42.8,42.2,.8,"#fff")+c(58.8,42.2,.8,"#fff")+el(50,52,4,2.8,"#1c1412")+p("M47 60h6v5q-3 4 -6 0z","#e87a83"),
+bird:()=>bg("#cfe8d8","#9fcfae")+l("M0 72q50 -10 100 -4","#6b4a30",4)+el(48,52,17,12,"#2c86c9")+c(62,42,8.5,"#2c86c9")+p("M70 40l11 3l-11 3z","#f0932b")+p("M34 54q-14 6 -20 16q14 -2 24 -10z","#1d5f96")+p("M38 48q12 -4 18 8q-12 6 -18 -8z","#1d5f96")+el(54,58,9,6,"#ff9b52")+c(64,40.5,1.6,"#111")+l("M46 63v7M52 63v6","#6b3a1c",1.4),
+bug:()=>bg("#7fb069","#4d7d46")+l("M20 100q20 -40 30 -46","#5d9b52",4)+c(50,64,14,"#ffd24a")+c(50,64,5,"#a8651f")+p("M50 50q-22 -30 -30 -10q-2 18 30 14zM50 50q22 -30 30 -10q2 18 -30 14z","#f0862e")+p("M50 54q-18 0 -18 12q10 6 18 -10zM50 54q18 0 18 12q-10 6 -18 -10z","#d9572a")+el(50,53,2.2,10,"#1f1512")+c(50,42,2.4,"#1f1512"),
+food:()=>r(0,0,100,100,"#efe3cf")+p("M0 0h40l-40 60z","#fff",.6)+c(50,52,33,"#fff")+c(50,52,33,"#cbbfa9",.25)+c(50,52,26,"#fbf8f1")+c(44,50,11,"#f0a63a")+c(60,46,8,"#5fa757")+c(56,62,9,"#d9483b")+c(44,50,5,"#ffd27a")+c(62,44,2,"#8fd07f")+c(54,60,2,"#ffb1a6")+r(89,30,2.4,44,"#9aa0a8",1),
+dimfood:()=>bg("#3a1d18","#1f0f10")+c(50,20,34,"#ffb648",.22)+p("M40 12h20l6 10h-32z","#f2b632")+l("M50 0v12","#8a5a35",1.2)+el(50,72,34,15,"#5d3325")+el(50,62,25,11,"#f3e6d2")+el(50,60,18,7,"#c4532f")+el(45,58,5,2.4,"#ffb35c")+l("M42 48q-3 -5 0 -9M50 46q-3 -5 0 -9M58 48q-3 -5 0 -9","#fff",1.2,.5),
+box:()=>r(0,0,100,100,"#f3f1ec")+p("M0 74h100v26h-100z","#dedad2")+el(50,80,26,5,"#b9b3a7",.7)+p("M34 44q-10 0 -10 10t10 10","none")+l("M66 48q14 0 14 11t-14 11","#e2483d",4.6)+r(32,38,35,42,"#e2483d",5)+el(49.5,39,17.5,4,"#b9382f")+c(49.5,58,7,"#fff"),
+ring:()=>r(0,0,100,100,"#ddd3e6")+el(50,82,28,5,"#a79bb5",.6)+`<circle cx="50" cy="62" r="18" fill="none" stroke="#e0a92f" stroke-width="5.4"/><circle cx="50" cy="62" r="18" fill="none" stroke="#ffe39a" stroke-width="1.4"/>`+p("M50 48l-12 -13l5 -8h14l5 8z","#7fd6ee")+p("M50 48l-5 -13l2 -8h6l2 8z","#d8f6fd")+burst(70,26,7,"#fff",4),
+doc:()=>r(0,0,100,100,"#5a4636")+`<g transform="rotate(-3 50 50)">`+r(24,14,52,72,"#fff",1)+r(31,22,24,4,"#2c3350",1)+[32,38,44,50,56,62,68].map((y,i)=>r(31,y,i%3==2?26:38,2,"#b8bcc6",1)).join("")+r(54,74,15,6,"#3f86d6",1)+"</g>",
+screen:()=>r(0,0,100,100,"#c9b79f")+r(0,80,100,20,"#8a6a4b")+r(14,20,72,46,"#1d1f27",3)+r(17,23,66,40,"#2c86c9")+p("M17 63l18 -20l12 10l14 -18l22 20v8z","#7fd6a0")+c(70,32,5,"#ffe08a")+r(44,66,12,8,"#1d1f27")+r(34,74,32,3,"#1d1f27",1.5),
+glass:()=>bg("#0f5b86","#083a5c")+el(46,46,17,11,"#c77be0")+p("M60 46l15 -12q-4 12 0 24z","#8f4fc0")+[[44,41],[51,44],[46,50],[53,50]].map(([x,y])=>c(x,y,1.8,"#ffe08a")).join("")+c(36,43,2,"#111")+p("M38 36q9 -14 16 1z","#8f4fc0")+c(76,24,2.4,"#bfe6f7",.7)+c(80,16,1.8,"#bfe6f7",.7)+l("M20 100q-4 -20 4 -34M28 100q2 -16 -2 -28","#3fa86a",3)+l("M10 70L46 8M20 76L60 8","#fff",3,.16),
+tower:()=>bg("#6db7ea","#dceff8")+r(14,44,72,46,"#e8c48f")+r(8,30,12,60,"#dcb27a")+r(80,30,12,60,"#dcb27a")+p("M32 46q18 -40 36 0z","#f4dcb4")+l("M50 26v-9","#b98a4b",1.6)+p("M8 31q6 -14 12 0zM80 31q6 -14 12 0z","#f4dcb4")+p("M41 90v-22q9 -16 18 0v22z","#8a5a35")+[26,68].map(x=>p(`M${x} 74v-12q4 -7 8 0v12z`,"#8a5a35")).join("")+r(0,90,100,10,"#8fbf74"),
+temple:()=>bg("#2a1712","#4a2a1c")+[10,28,64,82].map(x=>r(x,16,8,72,"#8a5a3a")+r(x-2,12,12,5,"#a87350")+r(x-2,85,12,5,"#a87350")).join("")+r(38,30,24,58,"#ffb648",10,.35)+p("M42 88v-36q8 -14 16 0v36z","#1a0d0a")+flame(50,58,1.1)+r(45,60,10,4,"#e0a92f",2)+l("M50 0v14","#e0a92f",1)+p("M46 14h8l2 7h-12z","#e0a92f"),
+street:()=>bg("#171a3c","#3d2b57")+r(0,14,30,76,"#241f45")+r(70,8,30,82,"#241f45")+r(4,34,20,10,"#ff4f7b",2)+r(74,30,20,14,"#ffd05a",2)+r(4,52,20,34,"#ffb86b",1,.9)+r(74,52,20,34,"#7fd6ee",1,.85)+p("M30 90h40l30 10h-100z","#2b2947")+p("M30 90h-10l-14 10h20z","#ffb86b",.4)+fig(50,54,1,"#e2483d","#c08457"),
+trails:()=>bg("#1b2250","#4b3a78")+city("#151938","#ffd98a")+p("M0 100L46 54h8L100 100z","#1d1f33")+l("M8 100Q40 70 49 55","#ff4d4d",2.4)+l("M20 100Q44 72 49.6 55","#ff8a5a",1.6)+l("M92 100Q60 70 51 55","#fff6d2",2.4)+l("M78 100Q56 72 50.6 55","#ffe08a",1.6),
+market:()=>r(0,0,100,100,"#c98f5c")+[0,1,2,3,4,5].map(i=>p(`M${i*17} 8h17v14q-8.5 9 -17 0z`,i%2?"#fff":"#e2483d")).join("")+bust(46,46,.85,"#a76a48","#1f1315","#2f7d8c")+r(0,74,100,26,"#7a4a2a")+[[12,"#f0862e"],[24,"#f0862e"],[38,"#5fa757"],[50,"#5fa757"],[64,"#e2483d"],[76,"#e2483d"],[88,"#ffd24a"]].map(([x,f])=>c(x,76,7,f)+c(x+5,84,7,f)).join(""),
+museum:()=>r(0,0,100,100,"#e8e2da")+r(0,84,100,16,"#b58e67")+r(24,20,52,44,"#c79a3b")+r(28,24,44,36,"#7cc2ee")+p("M28 60l12 -16l10 8l10 -14l12 14v8z","#3f8a4a")+c(62,32,4,"#ffe08a")+p("M40 0l-22 20h64l-22 -20z","#fff",.35)+c(50,74,4,"#2b1c18")+p("M42 100q0 -20 8 -20t8 20z","#3b3f5c"),
+wedding:()=>bg("#7c1f3e","#b63a52")+Array.from({length:9},(_,i)=>l(`M${i*12.5} 0q4 14 0 ${20+i%3*6}`,"#f7a928",2.4)).join("")+bust(36,42,1.05,"#a76a48","#1f1315","#fff1d6")+p("M26 34q10 -14 20 0l-1 -8q-9 -9 -18 0z","#e2483d")+bust(64,44,1.05,"#c08457","#2a1512","#e2483d")+p("M52 44q0 -20 12 -20t12 20l3 22q-2 -26 -15 -28q-10 2 -12 6z","#f7a928",.9)+c(64,36,1.4,"#e2483d"),
+stage:()=>bg("#170f33","#3a1a5a")+p("M20 0l24 78h-34zM80 0l-24 78h34zM50 0l16 78h-32z","#8f6bff",.3)+p("M50 0l12 78h-24z","#ffd46b",.35)+fig(50,42,1.2,"#ff4f7b","#c08457","#17122a")+l("M58 46v30","#cfd3e0",1.2)+c(58,45,2,"#cfd3e0")+Array.from({length:9},(_,i)=>c(5+i*11.5,92,6.4,"#0b0818")+r(2+i*11.5,92,6,10,"#0b0818")).join("")+l("M26 92l-3 -13M72 92l4 -14","#0b0818",3.4),
+diya:()=>bg("#2b1020","#5a1f26")+c(50,54,36,"#ff9b2e",.18)+flame(50,60,1.8)+p("M26 62q24 10 48 0q-3 20 -24 20t-24 -20z","#c4622d")+l("M30 68q20 8 40 0","#ffd46b",1.6)+[[16,84],[84,84]].map(([x,y])=>flame(x,y,.7)+p(`M${x-9} ${y}q9 4 18 0q-1 8 -9 8t-9 -8z`,"#a84f22")).join(""),
+firework:()=>bg("#0c0f2e","#2f2558")+burst(50,34,22,"#ffd05a",16)+burst(50,34,12,"#fff3c4",10)+burst(24,56,12,"#ff5d8a",12)+burst(78,54,13,"#5fd6ff",12)+l("M50 82q2 -20 0 -40","#ffd05a",1,.5)+city("#080a1f","#ffcf73").replace(/y="(\d+)"/g,(m,y)=>`y="${+y+34}"`),
+ball:()=>bg("#86cdf0","#def2f5",48)+r(0,52,100,48,"#5da653")+p("M30 100l12 -48h16l12 48z","#d9c08a")+fig(46,40,1.15,"#3f86d6","#a76a48","#fff")+l("M52 50l14 -14","#a76a48",3)+p("M64 38l4 -22l5 1l-5 22z","#e8c48f")+c(28,46,3.4,"#c92f2f"),
+cake:()=>bg("#35203f","#6b3350")+bust(50,36,1.05,"#c08457","#2a1512","#3f86d6")+c(50,56,30,"#ffb648",.22)+r(24,68,52,22,"#ffe3ec",4)+p("M24 74q6 8 13 0t13 0t13 0t13 0v-6h-52z","#ff7aa8")+[36,45,55,64].map((x,i)=>r(x-1,56,2,12,["#5fd6ff","#ffd24a","#7df0a4","#fff"][i])+flame(x,56,.5)).join("")+el(50,91,34,4,"#efe3cf"),
+lamp:()=>bg("#6b4a3a","#4a3128")+c(80,34,30,"#ffcf73",.4)+p("M70 38l5 -16h12l5 16z","#ffe3a0")+r(80,38,2,40,"#2b1c18")+r(8,66,62,22,"#2f6f7a",5)+r(8,56,62,14,"#3a8592",5)+bust(46,44,.9,"#c08457","#2b1c18","#f2b632")+r(0,86,100,14,"#33211b"),
+nightface:()=>bg("#12163a","#2c2350")+c(20,30,9,"#ff8a4a",.6)+c(82,24,11,"#ffd05a",.6)+c(14,58,7,"#5fd6ff",.45)+c(88,56,8,"#ff5d8a",.5)+bust(50,42,1.35,"#c98a5c","#120c14","#7a2f4a")+p("M58 32q10 10 2 24q4 -12 -2 -24z","#ffe3a0",.5),
+fire:()=>bg("#0f1230","#3a1c1c")+stars(12)+c(58,66,34,"#ff8a2e",.25)+p("M58 34q18 22 12 42h-24q-8 -14 4 -24q0 8 4 8q6 -10 4 -26z","#ff8a2e")+p("M58 52q9 12 5 24h-11q-4 -10 6 -24z","#ffd86b")+l("M42 80l32 6M74 80l-32 6","#5a3420",4)+bust(26,52,.72,"#d98a50","#1a1014","#7a2f4a")+bust(90,54,.7,"#d98a50","#1a1014","#2f5d7a"),
+skyline:()=>bg("#12194a","#a65a7c")+city("#0d1130","#ffd98a")+r(0,90,100,10,"#070a1e")
+};return (k)=>(R[k]||R.sky)()})();
+
+// One entry per scene. z = zoom wish: w wide, 1, 2, t longest real lens, c close up.
+// sun = where to drag the brightness sun (-1 down, 1 up). ev = published light level range (ISO 100), used by check.mjs.
+// iso and sh are starting points for a phone lens of about f/1.6. ok:1 = light table and at least one phone or photography guide agree.
+const GROUPS=["Sky","Nature","Treks and drives","People","Animals","Food and things","City and travel","Events","Low light"];
+const SCENES=[
+// SKY
+{id:"sunrise-sunset",n:"Sunrise and sunset",g:0,a:"sunset",k:"dawn dusk sun golden",z:1,tap:[24,46],sun:-1,
+ s:["Tap the bright sky **beside** the sun, not the sun itself.","Slide the little sun **down** until the colours look rich.","Put something dark in front, like a tree, a boat or a person."],
+ tip:"Stay 10 to 30 minutes after the sun goes. The sky often colours a second time.",iso:"55 (lowest)",sh:"1/1,000 to 1/2,500, then 1/125 to 1/500 after the sun is down",wb:"5,500 to 6,000 K",f:"Far away",ex:"−0.7",ap:"f/2.8",ev:[12,14],calc:[55,1000,2500],ok:1},
+{id:"golden-hour",n:"Golden hour",g:0,a:"golden",k:"evening light warm",z:1,tap:[40,48],sun:0,
+ s:["Stand so the low sun comes from the **side**, or from behind the person.","Tap the person or the main subject.","If the light looks washed out, slide the little sun **down** a little."],
+ tip:"The hour after sunrise and the hour before sunset flatter almost everything.",iso:"55 to 100",sh:"1/1,000 to 1/2,500",wb:"5,500 K",f:"On the subject",ex:"−0.3",ap:"f/1.48",ev:[12,13],calc:[64,1000,2500],ok:0},
+{id:"blue-sky",n:"Blue sky and clouds",g:0,a:"sky",k:"clouds day",z:"w",tap:[38,28],sun:-1,
+ s:["Give the sky most of the picture. Keep the ground as a thin strip.","Tap a white cloud.","Slide the little sun **down** a little so the cloud keeps its shape."],
+ tip:"The sky is deepest blue when the sun is behind you or to your side.",iso:"55 (lowest)",sh:"1/3,000 to 1/8,000",wb:"5,500 K",f:"Far away",ex:"−0.3 to −0.7",ap:"f/2.8",ev:[14,15],calc:[55,3000,8000],ok:1},
+{id:"moon",n:"Moon",g:0,a:"moon",k:"full moon night",z:"t",tap:[62,30],sun:-1,flash:"off",night:"off",live:"",
+ s:["Rest the phone on a wall or lean on something.","If the **Night mode** button at the top is yellow, tap it to turn it off.","Tap the **moon**, and hold until **AE/AF Lock** shows.","Slide the little sun **far down**, until the moon turns grey and shows its marks."],
+ tip:"Shoot at dusk or as the moon rises, with a tree or building beside it. The moon stays small on a phone, so make it part of a scene.",iso:"55 (lowest)",sh:"1/1,000 to 1/3,000",wb:"5,000 to 5,500 K",f:"Far away, locked",ex:"−2",ap:"f/2.8",ev:[12,15],calc:[55,1000,3000],ok:1,test:1},
+{id:"stars",n:"Stars",g:0,a:"stars",k:"night sky milky way camp",z:1,tap:[50,30],sun:0,flash:"off",night:"max",tri:1,
+ s:["Go somewhere very dark. Prop the phone up so nothing moves it.","Tap the **six dots** button, then **Night Mode**, and pick the **longest** time.","Set **Timer** to 3 so your tap doesn't shake it.","Press once and leave it alone until it finishes."],
+ tip:"This is the hardest one. A dark night with no moon matters more than any setting.",iso:"1,600 to 3,200",sh:"1 second per frame, many frames joined by the app",wb:"4,000 to 4,500 K",f:"Far away, set by hand",ex:"0",ap:"f/1.48",note:"One photo can't stay open longer than about 1 second in other camera apps, so Apple's Night mode is the easier way.",ok:0,test:1},
+{id:"rainbow",n:"Rainbow",g:0,a:"rainbow",k:"rain sun",z:"w",tap:[50,40],sun:-1,
+ s:["Turn so the sun is **behind you**.","Tap the rainbow.","Slide the little sun **down** a little. The colours get stronger."],
+ tip:"Move quickly, and look for a tree, road or house for its end to touch.",iso:"55 (lowest)",sh:"1/2,000 to 1/6,000",wb:"5,500 K",f:"Far away",ex:"−0.3 to −0.7",ap:"f/2.8",ev:[14,15],calc:[55,2000,6000],ok:0},
+{id:"lightning",n:"Lightning",g:0,a:"bolt",k:"storm thunder",z:"w",tap:[50,40],sun:-1,flash:"off",tri:1,mode:"VIDEO",
+ s:["Stay **inside a building**. Prop the phone at a window, pointed at the storm.","Swipe to **Video** and record for a few minutes.","Later, open the video in Photos, stop on the flash and take a screenshot."],
+ tip:"Never stand outside for this photo. Video catches what your finger can't.",iso:"55 (lowest)",sh:"1 second per frame, joined into 5 to 15 seconds",wb:"4,500 K",f:"Far away, locked",ex:"−0.7",ap:"f/2.8",note:"Needs an app with a long exposure mode.",ok:0},
+// NATURE
+{id:"mountains",n:"Mountains and views",g:1,a:"peaks",k:"landscape hills valley scenery",z:1,tap:[60,42],sun:-1,
+ s:["Put something close at the bottom, like a rock, a path or a person.","Keep the horizon level, using the grid lines.","Tap the brightest slope, then slide the little sun **down** a little."],
+ tip:"One small person in the frame shows how big the place is.",iso:"55 (lowest)",sh:"1/2,000 to 1/6,000",wb:"5,500 K, or 6,500 K in cloud",f:"Far away",ex:"−0.3",ap:"f/2.8",ev:[13,15],calc:[55,2000,6000],ok:1},
+{id:"beach",n:"Beach and sea",g:1,a:"beach",k:"ocean waves sand",z:1,tap:[40,80],sun:1,
+ s:["Keep the sea's edge **level** with the grid.","Tap the sand or the person.","If the sand looks grey, slide the little sun **up** a little."],
+ tip:"Go early or late. Low sun shows ripples and footprints.",iso:"55 (lowest)",sh:"1/4,000 to 1/8,000",wb:"5,500 K",f:"On the subject",ex:"+0.3",ap:"f/4.0",ev:[15,16],calc:[55,4000,8000],ok:1},
+{id:"waterfall",n:"Waterfall and streams",g:1,a:"fall",k:"river water silky",z:1,tap:[50,50],sun:-1,live:"on",tri:1,
+ s:["Make sure **Live** is on, at the top.","Rest the phone on a rock or railing. Hold very still for three seconds after you press.","In Photos, open the picture, tap **Live**, then choose **Long Exposure**. The water turns silky."],
+ tip:"Cloudy days are best. Wipe the spray off the lens.",iso:"55 (lowest)",sh:"Long exposure mode, 1 to 3 seconds",wb:"6,000 K",f:"On the rocks",ex:"−0.3",ap:"f/4.0",note:"The phone's lens lets in too much daylight for one slow photo. Use Live, an app's long exposure mode, or a dark filter.",ok:0,test:1},
+{id:"lake",n:"Lake reflections",g:1,a:"lake",k:"mirror water puddle",z:1,tap:[50,45],sun:-1,
+ s:["Hold the phone **very low**, almost touching the water.","Put the waterline exactly across the **middle**.","Tap the bright part of the sky and slide the little sun **down** a little."],
+ tip:"Early morning is best, before the wind wakes up.",iso:"55 (lowest)",sh:"1/1,000 to 1/4,000",wb:"5,500 K",f:"Far away",ex:"−0.3",ap:"f/2.8",ev:[12,14],calc:[55,1000,4000],ok:0},
+{id:"forest",n:"Forest",g:1,a:"forest",k:"trees jungle woods",z:1,tap:[50,55],sun:-1,
+ s:["Find **one** thing to be the hero, like a trunk, a path or a person.","Tap it.","Slide the little sun **down** a little so the leaves don't turn white."],
+ tip:"Cloud or mist is better than sun here. Sun makes bright patches everywhere.",iso:"100 to 200",sh:"1/125 to 1/500",wb:"6,000 K",f:"On the subject",ex:"−0.3",ap:"f/1.8",ev:[8.5,11],calc:[125,125,500],ok:0},
+{id:"flowers",n:"Flowers close up",g:1,a:"flower",k:"macro garden plant",z:"c",tap:[50,45],sun:-1,
+ s:["Bend down to the flower's own height.","Tap the **front petal** or the centre.","If the petals look too bright, slide the little sun **down**.","Wait for the breeze to stop, then press."],
+ tip:"Move until there is plain, dark green behind the flower.",iso:"55 to 100",sh:"1/250 to 1/2,000",wb:"5,500 K, or 7,000 K in shade",f:"On the front petal",ex:"−0.3",ap:"f/2.8",ev:[11,12.5],calc:[80,500,2000],ok:0},
+{id:"rain",n:"Rain",g:1,a:"rain",k:"monsoon wet puddle umbrella",z:1,tap:[50,60],sun:0,
+ s:["Look for shine: puddles, wet roads, umbrellas, lights.","Hold the phone low, near a puddle, for the reflection.","Tap the person or the light."],
+ tip:"Wipe the lens before every few shots. One drop makes everything hazy.",iso:"55 to 200",sh:"1/250 to 1/500",wb:"6,500 K",f:"On the subject",ex:"0",ap:"f/1.8",ev:[10,12],calc:[100,250,500],ok:0},
+{id:"fog",n:"Fog and mist",g:1,a:"fog",k:"mist haze morning",z:2,tap:[50,58],sun:1,
+ s:["Find one clear shape: a tree, a lamp or a person.","Tap that shape.","Slide the little sun **up** a little so the mist looks white, not grey."],
+ tip:"Leave most of the picture empty. That is what makes mist feel quiet.",iso:"55 to 100",sh:"1/500 to 1/1,000",wb:"6,000 K",f:"On the shape, by hand if it hunts",ex:"+0.3 to +0.7",ap:"f/1.8",ev:[11.5,13],calc:[64,500,1000],ok:0},
+{id:"snow",n:"Snow",g:1,a:"snow",k:"ice winter himalaya",z:1,tap:[50,60],sun:1,
+ s:["Tap the person, or the snow if there is nobody.","Slide the little sun **up** until the snow is white, but you still see its texture."],
+ tip:"Cold drains the battery. Keep the phone in an inside pocket.",iso:"55 (lowest)",sh:"1/3,000 to 1/8,000",wb:"5,500 to 6,000 K",f:"On the subject",ex:"+0.7 to +1",ap:"f/4.0",ev:[14.5,16],calc:[55,3000,8000],ok:1},
+// TREKS AND DRIVES
+{id:"trail",n:"Trek, on the trail",g:2,a:"trail",k:"hike hiking walk path",z:1,tap:[49,44],sun:0,
+ s:["Let your friends walk **ahead**, and take them from behind.","Crouch low, so the path leads up to them.","Tap the person."],
+ tip:"Take three: one wide, one of the person, one small detail like boots or moss.",iso:"55 (lowest)",sh:"1/1,000 to 1/6,000",wb:"5,500 K",f:"On the person",ex:"−0.3",ap:"f/2.8",ev:[13,15],calc:[55,1000,6000],ok:1},
+{id:"trek-forest",n:"Trek, under trees",g:2,a:"forest",k:"hike shade jungle",z:1,tap:[50,55],sun:0,
+ s:["Ask people to stop in **even shade**, not in spots of sun.","Tap the face.","Hold the phone with both hands, elbows against your body."],
+ tip:"Turn faces towards the open sky or a gap in the trees.",iso:"100 to 400",sh:"1/125 to 1/500",wb:"6,500 K",f:"On the face",ex:"0",ap:"f/1.48",ev:[8,10],calc:[150,125,500],ok:0,test:1},
+{id:"summit",n:"Trek, at the top",g:2,a:"peaks",k:"summit peak viewpoint group",z:"w",tap:[38,64],sun:-1,
+ s:["Place people to one **side**, not in the middle.","Keep them away from the very edge of the picture, where wide photos stretch.","Tap a face, then slide the little sun **down** a little to keep the sky."],
+ tip:"Use the timer and a flat rock to get into the photo yourself.",iso:"55 (lowest)",sh:"1/2,000 to 1/6,000",wb:"5,500 K",f:"On the face",ex:"−0.3",ap:"f/4.0",ev:[14,15],calc:[55,2000,6000],ok:1},
+{id:"camp",n:"Camp at dusk",g:2,a:"camp",k:"tent night trek",z:1,tap:[50,62],sun:-1,flash:"off",night:"auto",tri:1,
+ s:["Start just after sunset, while the sky is still blue.","Put a torch or lamp **inside** the tent.","Rest the phone on a bag. Tap the tent and slide the little sun **down** a little.","Hold still until Night mode finishes."],
+ tip:"The best ten minutes are when the sky and the tent look equally bright.",iso:"100 to 200",sh:"1/8 to 1/2 second",wb:"4,000 K",f:"On the tent",ex:"−0.3",ap:"f/1.8",ev:[2,5],calc:[150,2,8],ok:0},
+{id:"car-window",n:"From a moving car",g:2,a:"car",k:"drive road window passenger train bus",z:1,tap:[56,46],sun:0,
+ s:["**Passenger only**, never the driver.","Hold the lens close to a clean window, or open it if that is safe. Keep the phone inside.","Aim at things **far away**. Close things always blur.","Drag the shutter button to the **left** and hold, to take many."],
+ tip:"Look ahead for a gap in the poles and wires, then press.",iso:"55 to 200",sh:"1/1,000 or faster",wb:"5,500 K",f:"Far away, locked",ex:"−0.3",ap:"f/1.48",ev:[12,15],calc:[80,1000,5000],sp:"1/1,000 or faster",ok:1},
+{id:"road-stop",n:"Road trip stop",g:2,a:"road",k:"drive car highway parked",z:1,tap:[74,64],sun:-1,
+ s:["Park safely and stay **off** the road.","Crouch, so the road or the car leads into the view.","Tap the car, then slide the little sun **down** a little to keep the sky."],
+ tip:"Turn the front wheels slightly towards you. Cars look better that way.",iso:"55 (lowest)",sh:"1/1,000 to 1/5,000",wb:"5,500 K",f:"On the car",ex:"−0.3",ap:"f/2.8",ev:[13,15],calc:[55,1000,5000],ok:1},
+{id:"rainy-window",n:"Rain on the window",g:2,a:"rainglass",k:"car drops windscreen drive",z:2,tap:[45,45],sun:-1,flash:"off",
+ s:["As a passenger, or when parked, tap the **raindrops** on the glass.","Hold until **AE/AF Lock** shows, so the drops stay sharp.","Wait for coloured lights behind them."],
+ tip:"It works best at dusk, when the lights outside turn into soft circles.",iso:"100 to 400",sh:"1/60 to 1/250",wb:"4,500 to 5,500 K",f:"On the drops, locked",ex:"−0.3",ap:"f/1.48",ev:[6.5,10],calc:[200,60,250],ok:0},
+// PEOPLE
+{id:"portrait-day",n:"Portrait outdoors",g:3,a:"face",k:"person photo friend",z:2,mode:"PORTRAIT",tap:[50,40],sun:0,
+ s:["Move the person into **shade**, a few steps away from any wall.","Hold the phone at their eye level, and tap the nearer **eye**.","Check behind the head for poles and branches."],
+ tip:"Ask them to turn the body a little, then the face back to you.",iso:"55 to 100",sh:"1/500 to 1/2,000",wb:"6,500 K in shade, 5,500 K in sun",f:"On the nearer eye",ex:"+0.3",ap:"f/1.48",ev:[11.5,13],calc:[64,500,2000],ok:1},
+{id:"portrait-window",n:"Portrait indoors",g:3,a:"windowface",k:"person home window",z:2,mode:"PORTRAIT",tap:[58,44],sun:0,flash:"off",
+ s:["Sit them **facing a window**. Turn off the room lights.","Stand with the window beside you, without blocking it.","Tap the nearer **eye**."],
+ tip:"Look for a small white spark in each eye. If it's missing, turn them towards the window.",iso:"200 to 400",sh:"1/60 to 1/125",wb:"5,500 K",f:"On the nearer eye",ex:"+0.3",ap:"f/1.48",ev:[6,8],calc:[250,60,125],ok:1,test:1},
+{id:"group",n:"Group photo",g:3,a:"group",k:"family friends many people",z:1,tap:[50,57],sun:0,
+ s:["Find shade, or put the sun behind you and to the side.","Make two or three rows, some sitting, with shoulders close together.","Tap a face in the **front** row.","Take at least **five**. Someone always blinks."],
+ tip:"Step back and use 1x. Wide 0.5x stretches the people at the ends.",iso:"55 to 200",sh:"1/250 or faster",wb:"5,500 K",f:"On the front row",ex:"0",ap:"f/4.0",ev:[10.5,13],calc:[100,500,1600],sp:"1/125 or faster",ok:1},
+{id:"selfie",n:"Selfie",g:3,a:"selfie",k:"me front camera",z:1,tap:[46,42],sun:0,front:1,
+ s:["Turn until the light falls on your **face**, not behind you.","Hold the phone a little **above** your eyes, arm stretched out.","Look at the lens, not at yourself. Press the **volume** button."],
+ tip:"For a group or a view, the back camera and the timer give a better photo.",iso:"Automatic",sh:"1/125 or faster",wb:"Automatic",f:"On the face",ex:"+0.3",ap:"Automatic",ok:0},
+{id:"backlit",n:"Person against bright light",g:3,a:"backlit",k:"window sun behind dark face",z:1,tap:[50,42],sun:1,
+ s:["First try turning them around, so the light falls on the face.","If you can't, tap the **face** and hold until **AE/AF Lock** shows.","Slide the little sun **up** until the face looks right. The background may go white."],
+ tip:"For a silhouette do the opposite: tap the bright sky and slide the little sun down.",iso:"55 to 200",sh:"1/250 to 1/1,000",wb:"5,500 to 6,000 K",f:"On the face, locked",ex:"+0.7 to +1.3",ap:"f/1.8",ev:[10,12],calc:[80,250,1000],ok:0,test:1},
+{id:"kids",n:"Children playing",g:3,a:"kid",k:"kids baby toddler run moving",z:1,tap:[50,43],sun:0,live:"off",
+ s:["Get down to **their** height.","Go where there is lots of light.","Drag the shutter button to the **left** and hold it while they move.","Pick the best one later."],
+ tip:"Give them something to do. Never ask for a smile.",iso:"Outside 55 to 200, inside 400 to 800",sh:"Outside 1/500 or faster, inside 1/200 to 1/250",wb:"5,500 K",f:"On the face, keep tapping",ex:"0",ap:"f/1.48",ev:[11,14],calc:[80,500,4000],sp:"1/500 outside, 1/250 inside",ok:1,test:1},
+{id:"dancing",n:"Dancing",g:3,a:"dance",k:"garba party sangeet movement",z:1,tap:[50,33],sun:0,flash:"off",night:"off",
+ s:["Find the brightest part of the floor and wait there.","If the **Night mode** button at the top is yellow, tap it to turn it off.","Press on the **beat**, when the arms are up or the skirt is out.","Drag the shutter **left** to take many."],
+ tip:"A little blur in the hands is fine. A blurred face is not.",iso:"500 to 1,000",sh:"1/200 or faster",wb:"3,500 to 4,000 K",f:"On the dancer",ex:"0",ap:"f/1.48",ev:[6,8],calc:[640,200,250],sp:"1/250",ok:0},
+{id:"candid",n:"Candid moments",g:3,a:"candid",k:"natural laugh street",z:2,tap:[36,42],sun:0,live:"on",
+ s:["Choose a clean background first, then **wait** for people.","Tap the face and stay quiet.","Press when they laugh or look at each other."],
+ tip:"With Live on, you can pick a better moment afterwards.",iso:"55 to 200",sh:"1/250 or faster",wb:"5,500 K",f:"On the face",ex:"0",ap:"f/1.8",ev:[10.5,13],calc:[100,500,1600],sp:"1/250",ok:1},
+// ANIMALS
+{id:"pets",n:"Pets",g:4,a:"dog",k:"dog cat puppy",z:2,tap:[50,42],sun:0,live:"off",
+ s:["Lie or sit on the floor, at **their** eye level.","Face them towards a window or open sky.","Tap the **eye**, then make a small sound.","Drag the shutter **left** and hold."],
+ tip:"For black fur, slide the little sun up a little. For white fur, slide it down.",iso:"Outside 55 to 200, inside 400 to 1,000",sh:"Outside 1/1,000 or faster, inside 1/250",wb:"5,500 K",f:"On the eye",ex:"0",ap:"f/1.48",ev:[11,14],calc:[80,700,4000],sp:"1/1,000 outside, 1/250 inside",ok:1},
+{id:"birds",n:"Birds and wildlife",g:4,a:"bird",k:"safari animal zoo far",z:"t",tap:[62,41],sun:0,
+ s:["Get as close as you safely can, slowly.","Keep the sun behind you, and wait for a clean background.","Tap the bird. Leave space in **front** of its beak.","Drag the shutter **left** and hold."],
+ tip:"Phones can't reach far, so show the bird small in a lovely place.",iso:"55 to 400",sh:"1/1,000 or faster",wb:"5,500 K",f:"On the eye",ex:"0",ap:"f/1.48",ev:[12,15],calc:[80,1000,6000],sp:"1/1,000 or faster",ok:1},
+{id:"insects",n:"Insects close up",g:4,a:"bug",k:"butterfly bee macro",z:"c",tap:[50,43],sun:0,
+ s:["Come in slowly, and keep your **shadow** off it.","Tap the insect's head.","Take several while moving a tiny bit closer and further."],
+ tip:"Early morning is best. They are slow and the air is still.",iso:"55 to 200",sh:"1/500 or faster",wb:"5,500 K",f:"On the head",ex:"−0.3",ap:"f/4.0",ev:[11.5,14],calc:[80,1000,4000],sp:"1/500 or faster",ok:0},
+// FOOD AND THINGS
+{id:"food-day",n:"Food in daylight",g:5,a:"food",k:"plate meal lunch",z:2,tap:[50,52],sun:1,flash:"off",
+ s:["Put the plate next to a **window**, with the light coming from the side.","Flat food from straight above, tall food from the side, bowls from halfway.","Tap the best looking bite.","Slide the little sun **up** a little."],
+ tip:"Wipe the rim, and take away the tissue, the phone and the salt.",iso:"100 to 200",sh:"1/60 to 1/250",wb:"5,500 K",f:"On the front bite",ex:"+0.3",ap:"f/2.8",ev:[7,9.5],calc:[125,60,250],ok:0},
+{id:"food-night",n:"Food in a dim restaurant",g:5,a:"dimfood",k:"dinner night cafe",z:1,tap:[50,55],sun:0,flash:"off",night:"auto",
+ s:["Slide the plate under the nearest lamp or candle. Keep the **flash off**.","Rest your elbows on the table.","Tap the food, and hold still until Night mode finishes."],
+ tip:"Too yellow? In Photos tap Edit and move Warmth down a little.",iso:"400 to 800",sh:"1/50 to 1/60",wb:"3,000 to 3,200 K",f:"On the front bite",ex:"0",ap:"f/1.8",ev:[4,6],calc:[600,50,60],ok:1,test:1},
+{id:"products",n:"Things to sell",g:5,a:"box",k:"product shop online item clothes",z:2,tap:[50,50],sun:1,flash:"off",
+ s:["Use a plain wall, sheet or table near a window. Room lights **off**.","Stand back a little, so the shape isn't stretched.","Tap the item. Slide the little sun **up** until the white looks white."],
+ tip:"Put white paper on the dark side. It softens the shadow.",iso:"55 to 100",sh:"1/60 to 1/125, propped up",wb:"5,500 K, the same for every item",f:"On the logo or front edge",ex:"+0.3 to +0.7",ap:"f/4.0",ev:[7.5,9],calc:[80,60,125],ok:0},
+{id:"jewellery",n:"Jewellery",g:5,a:"ring",k:"jewelry ring gold necklace",z:"c",tap:[50,38],sun:-1,flash:"off",
+ s:["Clean it first. Every fingerprint shows.","Use soft light: a cloudy window, or a thin white cloth over the window.","Tap the stone or the front edge.","Slide the little sun **down** until the shine isn't pure white."],
+ tip:"Hold white paper around the lens, so the metal reflects white and not you.",iso:"55 to 100",sh:"1/60 to 1/125, propped up",wb:"5,500 K",f:"On the stone",ex:"−0.3",ap:"f/4.0",ev:[7.5,9],calc:[80,60,125],ok:0},
+{id:"documents",n:"Documents",g:5,a:"doc",k:"scan paper bill id receipt",z:1,tap:[50,50],sun:0,mode:"NOTES",noex:1,
+ s:["Don't use Camera. Open the **Notes** app and start a note.","Tap the **paperclip**, then **Scan Documents**.","Hold the phone flat above the page. It takes the photo by itself.","Tap **Done**. You get a clean, straight scan."],
+ tip:"Lay the page on something dark, so the edges are easy to find.",ok:1},
+{id:"screens",n:"TV or computer screen",g:5,a:"screen",k:"monitor laptop display",z:2,tap:[50,45],sun:-1,flash:"off",
+ s:["Turn off the lamp that reflects in the screen.","Stand back, straight in front of it.","Tap the screen and slide the little sun **down**."],
+ tip:"Wavy lines? Step back a little, or tilt the phone slightly.",iso:"55 to 200",sh:"1/60",wb:"6,500 K",f:"On the screen",ex:"−0.7",ap:"f/2.8",ok:0},
+{id:"behind-glass",n:"Behind glass",g:5,a:"glass",k:"aquarium shop display museum zoo reflection",z:1,tap:[44,46],sun:0,flash:"off",
+ s:["Put the lens **right up to** the glass, if touching is allowed.","Keep the **flash off**.","Can't get close? Move sideways until the reflection slides away.","Tap the thing behind the glass."],
+ tip:"Wear or hold something dark. Your bright shirt is often the reflection.",iso:"100 to 400",sh:"1/60 or faster",wb:"4,000 to 5,000 K",f:"On the subject, by hand if it hunts",ex:"0",ap:"f/1.8",ev:[7,10],calc:[150,60,250],ok:1},
+// CITY AND TRAVEL
+{id:"buildings",n:"Buildings",g:6,a:"tower",k:"architecture monument palace fort",z:1,tap:[32,56],sun:-1,
+ s:["Walk **back** instead of tilting the phone up.","Hold it upright, and match the walls to the grid lines.","Tap the bright side of the building. Slide the little sun **down** a little."],
+ tip:"Stand exactly in the middle for a grand front. Come back after sunset for the lights.",iso:"55 (lowest)",sh:"1/2,000 to 1/6,000",wb:"5,500 K",f:"On the building",ex:"−0.3",ap:"f/4.0",ev:[14,15],calc:[55,2000,6000],ok:1},
+{id:"temples",n:"Temples and dark interiors",g:6,a:"temple",k:"church palace inside mandir hall",z:1,tap:[50,54],sun:-1,flash:"off",night:"auto",
+ s:["Check that photos are **allowed**. Keep the flash off.","Lean on a pillar, or rest the phone on a ledge.","Tap the lamp or the brightest carving. Slide the little sun **down** a little.","Hold still until Night mode finishes."],
+ tip:"Stand in the centre of the hall and use a doorway as a frame.",iso:"200 to 800",sh:"1/30 to 1/60",wb:"3,200 to 4,000 K",f:"On the carving",ex:"−0.3",ap:"f/1.8",ev:[4.5,7],calc:[400,30,60],ok:0,test:1},
+{id:"night-street",n:"Streets at night",g:6,a:"street",k:"city lights shop neon",z:1,tap:[80,37],sun:-1,flash:"off",night:"auto",
+ s:["Stand near shop lights or signs, and let them light the scene.","Tap a **bright sign**. Slide the little sun **down** until you can read it.","Hold still until the photo finishes.","For people walking, tap the Night mode button at the top to turn it **off**."],
+ tip:"After rain the road doubles all the lights.",iso:"100 to 400 on a bright street, up to 1,600 in a dark lane",sh:"1/60 to 1/125",wb:"3,500 to 4,000 K",f:"On the sign or person",ex:"−0.7",ap:"f/1.48",ev:[6,8],calc:[200,60,125],ok:1,test:1},
+{id:"light-trails",n:"Traffic light trails",g:6,a:"trails",k:"cars night long exposure",z:1,tap:[50,45],sun:-1,flash:"off",live:"on",night:"off",tri:1,
+ s:["Stand somewhere safe above the road, like a footbridge.","Prop the phone up. Turn **Live** on, and Night mode off.","Press while cars are passing, and keep still for three seconds.","In Photos, tap **Live**, then **Long Exposure**."],
+ tip:"Start while the sky is still dark blue.",iso:"55 (lowest)",sh:"Long exposure mode, 10 to 30 seconds",wb:"4,000 K",f:"Far away, locked",ex:"−0.7",ap:"f/4.0",note:"Needs an app with a long exposure or light trail mode, and a tripod.",ok:0},
+{id:"markets",n:"Markets",g:6,a:"market",k:"bazaar shop travel street people",z:1,tap:[46,46],sun:0,
+ s:["Ask the seller with a **smile** first. Accept a no.","Stand in the shade under the cover, facing out.","Tap the face or the brightest fruit."],
+ tip:"Take one wide view, one face and one close detail.",iso:"55 to 200",sh:"1/125 to 1/500",wb:"5,500 to 6,500 K",f:"On the face",ex:"0",ap:"f/1.8",ev:[9.5,12],calc:[100,125,500],ok:0},
+{id:"museum",n:"Museums",g:6,a:"museum",k:"painting gallery art",z:1,tap:[50,42],sun:0,flash:"off",
+ s:["Check that photos are allowed. **Flash off**.","Stand straight in front, and match the frame to the grid.","See a reflection? Take one step sideways.","Tap the painting."],
+ tip:"Photograph the name card next. You'll be glad later.",iso:"100 to 400",sh:"1/60 to 1/125",wb:"3,500 to 4,500 K",f:"On the artwork",ex:"0",ap:"f/1.8",ev:[7,9],calc:[150,60,125],ok:1},
+// EVENTS
+{id:"wedding",n:"Weddings",g:7,a:"wedding",k:"marriage mandap shaadi reception",z:2,tap:[36,42],sun:0,flash:"off",
+ s:["Find the light first: near the stage, a window or the mandap lamps.","Tap a face, never the bright decorations.","Watch the parents and friends too, not only the couple."],
+ tip:"Don't stand in the photographer's way. The side view is often better.",iso:"Hall 200 to 500, outdoors 55 to 100",sh:"1/125 to 1/250",wb:"3,500 to 4,500 K in a hall",f:"On the face",ex:"0",ap:"f/1.8",ev:[7,8.5],calc:[300,125,250],ok:0},
+{id:"concert",n:"Concerts and stage",g:7,a:"stage",k:"show music singer play",z:"m",tap:[50,42],sun:-1,flash:"off",night:"off",
+ s:["If the **Night mode** button at the top is yellow, tap it to turn it off.","Tap the singer's **face**. Slide the little sun **down** until the face isn't white.","Wait for bright light, and for the microphone to leave the face.","Drag the shutter **left** to take many."],
+ tip:"Hands and phones in front of you make a good frame.",iso:"200 to 800, or automatic",sh:"1/180 to 1/250",wb:"4,000 K, or automatic",f:"On the singer",ex:"−0.7 to −1",ap:"f/1.48",ev:[7,9],calc:[300,180,250],sp:"1/250",ok:1,test:1},
+{id:"diyas",n:"Diyas and candles",g:7,a:"diya",k:"diwali lamp flame candle pooja",z:1,tap:[50,53],sun:-1,flash:"off",night:"auto",
+ s:["Turn the other lights off. Keep the **flash off**.","Tap the **flame**, and hold until **AE/AF Lock** shows.","Slide the little sun **down** until the flame has a shape.","For a face, bring it close to the lamp and tap the face instead."],
+ tip:"Go low, and put a row of lamps going away from you.",iso:"400 to 800",sh:"1/30 to 1/60",wb:"2,800 to 3,200 K, keeps the warm glow",f:"On the flame's edge or the face",ex:"−0.7 to −1",ap:"f/4.0 for star shaped flames, f/1.48 for faces",ev:[4,5.5],calc:[600,30,60],ok:0,test:1},
+{id:"fireworks",n:"Fireworks",g:7,a:"firework",k:"diwali crackers new year",z:1,tap:[50,35],sun:-1,flash:"off",night:"off",live:"on",
+ s:["Hold the phone **upright**, and lean on something.","Tap a burst, hold until **AE/AF Lock** shows, and slide the little sun **down**.","Turn **Live** on. Press just as the rocket goes up.","In Photos, tap **Live**, then **Long Exposure** for long trails."],
+ tip:"Take the first few minutes. Later there is too much smoke.",iso:"55 to 100",sh:"1/60 to 1/500",wb:"4,500 to 5,000 K",f:"Far away, locked",ex:"−1 to −1.5",ap:"f/4.0 for trails, f/1.48 with a fast shutter",note:"Guides disagree a lot here, so try two or three shutter speeds in the first minute.",sp:"1/500 with f/1.48, slower with f/4.0",ok:0,test:1},
+{id:"sports",n:"Sports",g:7,a:"ball",k:"cricket football match running action",z:"m",tap:[46,52],sun:0,live:"off",
+ s:["Stand where the players come **towards** you, sun behind you.","Tap the spot where the action will happen, and hold until **AE/AF Lock** shows.","Drag the shutter **left** just before it happens."],
+ tip:"Faces and the ball together make the photo. Backs don't.",iso:"Day 55 to 200, floodlights 250 to 800",sh:"1/1,000 or faster by day, 1/500 under floodlights",wb:"5,500 K, or 4,500 K under floodlights",f:"On the spot, locked",ex:"0",ap:"f/1.48",ev:[12,15],calc:[80,1000,6000],sp:"1/1,000 by day, 1/500 under floodlights",ok:1},
+{id:"birthday-cake",n:"Birthday cake",g:7,a:"cake",k:"party candles birthday",z:1,tap:[50,36],sun:0,flash:"off",night:"off",
+ s:["Leave **one lamp on** behind you. Keep the flash off.","Stand in front, low, so you see the face **and** the candles.","If the **Night mode** button at the top is yellow, tap it off, so nobody blurs.","Tap the face. Drag the shutter **left** as they blow."],
+ tip:"Take the posed photo before the candles are lit, with the lights on.",iso:"600 to 1,200",sh:"1/60 to 1/100",wb:"3,000 K",f:"On the face",ex:"0",ap:"f/1.48",ev:[4,6],calc:[900,60,100],sp:"1/60 to 1/125",ok:0,test:1},
+// LOW LIGHT
+{id:"dim-room",n:"Dim room at home",g:8,a:"lamp",k:"evening indoor tubelight living",z:1,tap:[46,44],sun:0,flash:"off",night:"auto",
+ s:["Turn on **one more** lamp, or move people nearer to the light.","Lean on a wall, elbows in.","Tap the face and hold still until it finishes. Ask them to hold still too."],
+ tip:"Use 1x here. It has the biggest sensor, so the photo is cleaner.",iso:"200 to 800",sh:"1/50 to 1/100",wb:"3,000 K for yellow bulbs, 5,000 to 6,000 K for white tubes",f:"On the face",ex:"0",ap:"f/1.48",ev:[5,7],calc:[400,50,100],ok:1},
+{id:"night-portrait",n:"Person at night",g:8,a:"nightface",k:"portrait dark street",z:1,mode:"PORTRAIT",tap:[50,42],sun:0,flash:"off",night:"auto",
+ s:["Bring them close to a shop window or a street lamp.","The light should fall on the **face**, not on the back of the head.","Tap the face. Everyone stays still until it finishes."],
+ tip:"Use 1x at night. Night mode in Portrait works with the 1x lens.",iso:"400 to 1,600",sh:"1/60",wb:"3,500 to 4,000 K",f:"On the nearer eye",ex:"0",ap:"f/1.48",ev:[3,6],calc:[800,50,60],ok:1},
+{id:"campfire",n:"Campfire and bonfire",g:8,a:"fire",k:"fire lohri camp holi",z:1,tap:[26,52],sun:-1,flash:"off",night:"auto",
+ s:["Photograph the **faces** lit by the fire, not the fire alone.","Tap a face, then slide the little sun **down** until the flames have shape.","Hold very still. If people are moving, tap the Night mode button off."],
+ tip:"A side view with three or four faces tells the whole story.",iso:"400 to 800",sh:"1/50 to 1/100",wb:"3,000 to 3,500 K",f:"On a face",ex:"−0.3 to −0.7",ap:"f/1.48",ev:[4.5,7],calc:[600,50,100],ok:0},
+{id:"city-lights",n:"City lights from above",g:8,a:"skyline",k:"skyline rooftop view night",z:1,tap:[46,60],sun:-1,flash:"off",night:"max",tri:1,
+ s:["Rest the phone on a wall or railing.","Tap the lights. Slide the little sun **down** a little.","Tap the **six dots** button, then **Night Mode**, and pick a longer time.","Set **Timer** to 3, press and let go."],
+ tip:"Go 20 minutes after sunset. A dark blue sky looks better than a black one.",iso:"55 to 100",sh:"1/4 to 1 second, on a tripod",wb:"4,000 K",f:"Far away, locked",ex:"−0.3",ap:"f/1.8",ev:[2,4],calc:[80,1,4],ok:1}
+];
+
+// Steps for Apple's Camera. r: get ready, a: actions [code, what to do, extra line], no: what this phone can't do here.
+// Codes: t tap, h hold until locked, dn/up slide the sun, nf Night mode off, nx longest Night mode, lv Live on, tm timer,
+// fc front camera, vd video, b many photos, p press, k press and keep still, x nothing on the camera screen.
+// The zoom step is added by the page when the scene needs something other than 1x.
+const COMMON=["sunrise-sunset","mountains","portrait-day","backlit","kids","food-day","food-night","diyas","night-street","moon","fireworks","group"];
+const DARK="The iPhone picks the light sensitivity and shutter speed here. You can only brighten or darken.";
+const FAST="You can't set the shutter speed in this camera, so movement in a dim room can still blur.";
+const STEPS={
+"sunrise-sunset":{r:"Put something dark in front, like a tree, a boat or a person.",a:[["t","Tap the sky beside the sun","Not the sun itself."],["dn","Slide the little sun down","Stop when the colours look rich."],["p","Press the big button","Stay 15 minutes more. The sky often colours again."]]},
+"golden-hour":{r:"Stand so the low sun comes from the side of the person.",a:[["t","Tap the person"],["dn","Slide the little sun down a little","Only if the light looks washed out."],["p","Press the big button"]]},
+"blue-sky":{r:"Keep the sun behind you. Leave only a thin strip of ground.",a:[["t","Tap a white cloud"],["dn","Slide the little sun down a little","The cloud should keep its shape."],["p","Press the big button"]]},
+"moon":{r:"Rest the phone on a wall, or lean on something.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["h","Hold your finger on the moon","Wait until you see AE/AF Lock."],["dn","Slide the little sun far down","Stop when the moon turns grey and shows its marks."],["p","Press the big button gently"]],no:"The moon stays small on a phone. Take it beside a tree or building."},
+"stars":{r:"Go somewhere very dark. Prop the phone up so nothing moves it.",a:[["nx","Tap Night Mode, pick the longest time","Longer times show only when the phone is still."],["tm","Tap Timer, then 3","So your tap doesn't shake the phone."],["k","Press once, then don't touch it","Wait until it finishes by itself."]],no:"This is the hardest one. A dark night without a moon matters more than any setting."},
+"rainbow":{r:"Turn until the sun is behind you.",a:[["t","Tap the rainbow"],["dn","Slide the little sun down a little","The colours get stronger."],["p","Press the big button","Be quick, it fades."]]},
+"lightning":{r:"Stay inside a building. Prop the phone at a window.",a:[["vd","Tap the word VIDEO"],["p","Press the red button","Record for a few minutes, then press it again."],["x","Later, open the video in Photos","Stop on the flash and take a screenshot."]],no:"Never stand outside for this photo."},
+"mountains":{r:"Put something close at the bottom, like a rock, a path or a person.",a:[["t","Tap the brightest slope"],["dn","Slide the little sun down a little","So the clouds and snow keep their shape."],["p","Press the big button","Keep the horizon level with the lines."]]},
+"beach":{r:"Keep the edge of the sea level.",a:[["t","Tap the sand or the person"],["up","Slide the little sun up a little","Only if the sand looks grey."],["p","Press the big button"]]},
+"waterfall":{r:"Rest the phone on a rock or railing. Wipe any spray off the lens.",a:[["lv","Turn Live on","If the circles at the top have a line through them, tap them."],["k","Press, then keep still for 3 seconds"],["x","Open the photo in Photos","Tap Live, then Long Exposure. The water turns silky."]]},
+"lake":{r:"Hold the phone very low, almost touching the water.",a:[["t","Tap the bright part of the sky"],["dn","Slide the little sun down a little"],["p","Press the big button","Put the waterline across the middle."]]},
+"forest":{r:"Find one thing to show, like a trunk, a path or a person.",a:[["t","Tap it"],["dn","Slide the little sun down a little","So the leaves don't turn white."],["p","Press the big button"]]},
+"flowers":{r:"Bend down to the flower's own height.",a:[["t","Tap the front petal"],["dn","Slide the little sun down a little","Only if the petals look too bright."],["p","Press when the breeze stops"]]},
+"rain":{r:"Look for shine: puddles, wet roads, umbrellas.",a:[["t","Tap the person or the light"],["p","Press the big button","Hold the phone low, near a puddle. Wipe the lens often."]]},
+"fog":{r:"Find one clear shape, like a tree, a lamp or a person.",a:[["t","Tap that shape"],["up","Slide the little sun up a little","So the mist looks white, not grey."],["p","Press the big button"]]},
+"snow":{r:"Keep the phone in an inside pocket until you need it. Cold drains it.",a:[["t","Tap the person or the snow"],["up","Slide the little sun up","Stop when the snow is white but still has texture."],["p","Press the big button"]]},
+"trail":{r:"Let your friends walk ahead, and crouch low behind them.",a:[["t","Tap the person"],["p","Press as they take a step"]]},
+"trek-forest":{r:"Ask people to stop in even shade, not in spots of sun.",a:[["t","Tap the face"],["k","Press, elbows against your body"]]},
+"summit":{r:"Place people to one side, away from the very edge.",a:[["t","Tap a face"],["dn","Slide the little sun down a little","So the sky stays blue."],["p","Press the big button"]]},
+"camp":{r:"Start just after sunset. Put a torch or lamp inside the tent.",a:[["t","Tap the tent"],["dn","Slide the little sun down a little"],["k","Press, then keep still","Rest the phone on a bag. Night mode needs a few seconds."]]},
+"car-window":{r:"Passenger only, never the driver. Hold the lens close to a clean window.",a:[["t","Tap something far away","Close things always blur."],["b","Slide the big button left and hold","It takes many photos."]],no:FAST},
+"road-stop":{r:"Park safely and stay off the road. Crouch down.",a:[["t","Tap the car"],["dn","Slide the little sun down a little","So the sky stays blue."],["p","Press the big button"]]},
+"rainy-window":{r:"As a passenger, or when parked. Wait for lights behind the drops.",a:[["h","Hold your finger on the drops","Wait until you see AE/AF Lock, so they stay sharp."],["p","Press the big button"]]},
+"portrait-day":{r:"Move them into shade, a few steps away from any wall.",a:[["t","Tap the nearer eye"],["p","Press the big button","See a yellow f at the bottom left? It blurs the background."]]},
+"portrait-window":{r:"Sit them facing a window. Turn off the room lights.",a:[["t","Tap the nearer eye"],["p","Press the big button","See a yellow f at the bottom left? It blurs the background."]]},
+"group":{r:"Make two or three rows in the shade, shoulders close together.",a:[["t","Tap a face in the front row"],["p","Press at least five times","Someone always blinks."]]},
+"selfie":{r:"Turn until the light falls on your face.",a:[["fc","Tap the round arrows"],["t","Tap your face"],["p","Press the big button, or a volume button","Hold the phone a little above your eyes. Look at the lens."]]},
+"backlit":{r:"First try turning them around, so the light falls on the face.",a:[["h","Hold your finger on the face","Wait until you see AE/AF Lock."],["up","Slide the little sun up","Stop when the face looks right. The background may go white."],["p","Press the big button"]]},
+"kids":{r:"Get down to their height, where there is lots of light.",a:[["t","Tap the child"],["b","Slide the big button left and hold","It takes many photos. Pick the best one later."]],no:FAST},
+"dancing":{r:"Find the brightest part of the floor and wait there.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["t","Tap the dancer"],["b","Slide the big button left and hold","Start on the beat."]],no:FAST},
+"candid":{r:"Choose a clean background first, then wait for people.",a:[["t","Tap the face"],["p","Press when they laugh"]]},
+"pets":{r:"Lie or sit on the floor, facing them towards a window.",a:[["t","Tap the eye"],["b","Slide the big button left and hold","Make a small sound first."]],no:FAST},
+"birds":{r:"Get as close as you safely can, with the sun behind you.",a:[["t","Tap the bird"],["b","Slide the big button left and hold"]],no:"Phones can't reach far. Show the bird small, in a lovely place."},
+"insects":{r:"Come in slowly, and keep your shadow off it.",a:[["t","Tap the insect's head"],["b","Slide the big button left and hold","Move a tiny bit closer and further."]]},
+"food-day":{r:"Put the plate next to a window, with light from the side.",a:[["t","Tap the best looking bite"],["up","Slide the little sun up a little"],["p","Press the big button"]]},
+"food-night":{r:"Slide the plate under the nearest lamp. Rest your elbows on the table.",a:[["t","Tap the food"],["k","Press, then keep still","Night mode needs a moment."]],no:"Too yellow? In Photos tap Edit and move Warmth down. This camera can't set colour before the photo."},
+"products":{r:"Use a plain wall or sheet near a window. Room lights off.",a:[["t","Tap the item"],["up","Slide the little sun up","Stop when the white looks white."],["p","Press the big button"]]},
+"jewellery":{r:"Clean it first. Use a cloudy window, or a thin white cloth over it.",a:[["t","Tap the stone"],["dn","Slide the little sun down","Stop when the shine isn't pure white."],["p","Press the big button"]]},
+"documents":{r:"Lay the page on something dark. Don't use Camera for this.",a:[["x","Open Notes and start a note"],["x","Tap the paperclip, then Scan Documents"],["x","Hold the phone flat above the page","It takes the photo by itself. Tap Done."]]},
+"screens":{r:"Turn off the lamp that reflects in the screen. Stand back, straight in front.",a:[["t","Tap the screen"],["dn","Slide the little sun down","Stop when you can read it."],["p","Press the big button","Wavy lines? Step back a little."]]},
+"behind-glass":{r:"Put the lens right up to the glass, if touching is allowed.",a:[["t","Tap the thing behind the glass"],["p","Press the big button","See a reflection? Move sideways until it slides away."]]},
+"buildings":{r:"Walk back instead of tilting the phone up.",a:[["t","Tap the bright side of the building"],["dn","Slide the little sun down a little"],["p","Press the big button","Match the walls to the lines."]]},
+"temples":{r:"Check that photos are allowed. Lean on a pillar.",a:[["t","Tap the lamp or a bright carving"],["dn","Slide the little sun down a little"],["k","Press, then keep still","Night mode needs a moment."]]},
+"night-street":{r:"Stand near shop lights or signs. Lean on a wall.",a:[["t","Tap a bright sign"],["dn","Slide the little sun down","Stop when you can read the sign."],["k","Press, then keep still","People walking? Tap the yellow moon sign off first."]],no:DARK},
+"light-trails":{r:"Stand somewhere safe above the road. Prop the phone up.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["lv","Turn Live on","If the circles at the top have a line through them, tap them."],["k","Press as cars pass, keep still for 3 seconds"],["x","Open the photo in Photos","Tap Live, then Long Exposure."]]},
+"markets":{r:"Ask the seller with a smile first. Stand in the shade.",a:[["t","Tap the face or the brightest fruit"],["p","Press the big button"]]},
+"museum":{r:"Check that photos are allowed. Stand straight in front.",a:[["t","Tap the painting"],["p","Press the big button","See a reflection? Take one step sideways."]]},
+"wedding":{r:"Find the light first: near the stage, a window or the lamps.",a:[["t","Tap a face","Never the bright decorations."],["p","Press the big button","Watch the parents and friends too."]]},
+"concert":{r:"Wait for bright light, and for the microphone to leave the face.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["h","Hold your finger on the singer","Wait until you see AE/AF Lock."],["dn","Slide the little sun down","Stop when the face isn't white."],["b","Slide the big button left and hold"]],no:FAST},
+"diyas":{r:"Turn the other lights off. Go low, and lean on something.",a:[["h","Hold your finger on the flame","Wait until you see AE/AF Lock."],["dn","Slide the little sun down","Stop when the flame has a shape."],["k","Press, then keep still","For a face, bring it near the lamp and hold on the face instead."]],no:DARK},
+"fireworks":{r:"Hold the phone upright and lean on something.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["h","Hold your finger on a burst","Wait until you see AE/AF Lock."],["dn","Slide the little sun down","So the colours don't turn white."],["p","Press just as each one opens","Take many. Later there is too much smoke."]],no:DARK},
+"sports":{r:"Stand where the players come towards you, sun behind you.",a:[["h","Hold on the spot where it will happen","Wait until you see AE/AF Lock."],["b","Slide the big button left and hold","Start just before it happens."]],no:FAST},
+"birthday-cake":{r:"Leave one lamp on behind you. Stand in front, low.",a:[["nf","Turn Night mode off","If the moon sign at the top is yellow, tap it."],["t","Tap the face"],["b","Slide the big button left and hold","Start as they blow."]],no:FAST},
+"dim-room":{r:"Turn on one more lamp, or move people nearer to the light.",a:[["t","Tap the face"],["k","Press, then keep still","Ask them to keep still too."]],no:DARK},
+"night-portrait":{r:"Bring them close to a shop window or street lamp, facing it.",a:[["t","Tap the face"],["k","Press, then keep still","Everyone stays still until it finishes."]],no:DARK},
+"campfire":{r:"Photograph the faces lit by the fire, not the fire alone.",a:[["t","Tap a face"],["dn","Slide the little sun down","Stop when the flames have shape."],["k","Press, then keep very still"]]},
+"city-lights":{r:"Rest the phone on a wall or railing.",a:[["t","Tap the lights"],["dn","Slide the little sun down a little"],["tm","Tap Timer, then 3","So your tap doesn't shake the phone."],["k","Press once and let go","Go 20 minutes after sunset, while the sky is blue."]]}
+};
+
+const $=i=>document.getElementById(i),V=$("view");
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const MODELS=[["i15","iPhone 15 or 15 Plus",[".5","1","2"]],["i15p","iPhone 15 Pro",[".5","1","2","3"],1],["i15pm","iPhone 15 Pro Max",[".5","1","2","5"],1],["i16e","iPhone 16e",["1","2"]],["i16","iPhone 16 or 16 Plus",[".5","1","2"],1],["i16p","iPhone 16 Pro or Pro Max",[".5","1","2","5"],1],["i17e","iPhone 17e",["1","2"]],["i17","iPhone 17",[".5","1","2"],1],["air","iPhone Air",["1","2"]],["i17p","iPhone 17 Pro or Pro Max",[".5","1","2","4","8"],1],["i18p","iPhone 18 Pro or Pro Max",[".5","1","2","4","8"],1],["duo","iPhone Duo",[".5","1","2"],1]];
+const M=()=>MODELS.find(m=>m[0]===$("model").value)||MODELS[0];
+$("model").innerHTML=MODELS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("");
+$("model").value=MODELS.some(m=>m[0]===store.get("cam-model"))?store.get("cam-model"):"i15";
+const zl=z=>(z===".5"?"0.5":z)+"x";
+function zoomOf(s){const m=M(),z=m[2],last=z[z.length-1];return s.z==="w"?z[0]:s.z==="t"?last:s.z==="m"?(z.includes("4")?"4":last):s.z==="c"?(m[3]?"1":"2"):String(s.z)}
+// Turns a scene into the list of screens to show.
+function plan(s){const g=STEPS[s.id],z=zoomOf(s),out=[{c:"r",t:g.r}];
+ if(z!=="1"&&!["selfie","documents"].includes(s.id))out.push({c:"z",t:`Tap ${zl(z)}`,n:s.z==="c"?"Stay back until the picture looks sharp, about a forearm away.":""});
+ for(const [c,t,n] of g.a){if(c==="tm"||c==="nx")if(!out.some(o=>o.c==="su"))out.push({c:"su",t:"Slide up from the word PHOTO",n:"A small panel opens. Tapping the six dots does the same."});
+  out.push({c,t:c==="t"&&s.z==="c"&&z==="1"?t+", up close":t,n})}
+ return out}
+/* The drawn camera. Positions follow Apple's iOS 27 picture of the screen. */
+const PX=22,PY=161,PW=446,PH=594,X=x=>PX+(x-12.5)/75*PW,Y=y=>PY+y/100*PH,SH=[245,817],MODE=[245,924],DOTS=[405,817];
+const zx=z=>{const l=M()[2];return 245+(l.indexOf(z)-(l.length-1)/2)*52};
+const top3=[[197,113],[245,113],[293,113]];
+const PAN=[["FLASH",117,668],["DEPTH",245,668],["LIVE",373,668],["TIMER",117,815],["EXPOSURE",245,815],["STYLES",373,815],["4:3",117,935],["NIGHT MODE",245,935],["HEIF",373,935]];
+function where(o,s){const p=[X(s.tap[0]),Y(s.tap[1])],sx=p[0]>330?p[0]-78:p[0]+78;return{t:p,h:p,dn:[sx,p[1]-34],up:[sx,p[1]+34],z:[zx(zoomOf(s)),712],nf:top3[2],lv:top3[1],fc:[405,924],vd:[161,924],su:MODE,tm:[117,815],nx:[245,935],b:SH,p:SH,k:SH}[o.c]}
+const ico={flash:(x,y,off)=>`<path d="M${x+2} ${y-13}l-9 15h6l-2 11l9 -15h-6z" fill="#fff"/>${off?`<path d="M${x-12} ${y-11}l23 23" stroke="#0d0c10" stroke-width="6"/><path d="M${x-12} ${y-11}l23 23" stroke="#fff" stroke-width="2.4"/>`:""}`,
+ live:(x,y,on)=>`<g fill="none" stroke="${on?"#ffcc00":"#fff"}" stroke-width="2.4"><circle cx="${x}" cy="${y}" r="3.5"/><circle cx="${x}" cy="${y}" r="8"/><circle cx="${x}" cy="${y}" r="13" stroke-dasharray="2 3"/></g>`,
+ moon:(x,y,on)=>`<circle cx="${x}" cy="${y}" r="${on?19:0}" fill="#ffcc00"/><path d="M${x+3} ${y-11}a11 11 0 1 0 8 15a9 9 0 0 1 -8 -15z" fill="${on?"#1b1822":"#fff"}"/>`,
+ dots:(x,y)=>[-9,0,9].map(d=>`<circle cx="${x+d}" cy="${y-5}" r="3.2" fill="#fff"/><circle cx="${x+d}" cy="${y+5}" r="3.2" fill="#fff"/>`).join(""),
+ sun:(x,y,k=1)=>`<circle cx="${x}" cy="${y}" r="${7*k}" fill="#ffcc00"/>`+[0,45,90,135,180,225,270,315].map(a=>{const q=a*Math.PI/180,c=Math.cos(q),n=Math.sin(q);return `<path d="M${x+11*k*c} ${y+11*k*n}L${x+16*k*c} ${y+16*k*n}" stroke="#ffcc00" stroke-width="${3*k}" stroke-linecap="round"/>`}).join("")};
+function chip(x,y,t){const w=t.length*13.5+34;x=Math.max(24+w/2,Math.min(466-w/2,x));return `<g pointer-events="none"><rect x="${x-w/2}" y="${y-23}" width="${w}" height="46" rx="23" fill="#ffcc00"/><text x="${x}" y="${y+8.5}" text-anchor="middle" font-size="25" font-weight="700" fill="#1b1822">${t}</text></g>`}
+const ring=(x,y,r=36)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${r}" fill="#ffcc00" fill-opacity=".22" stroke="#1b1822" stroke-opacity=".5" stroke-width="9"/><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffcc00" stroke-width="5"/></g>`;
+const arrow=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=16,p=q=>`${x2+h*Math.cos(a+q)} ${y2+h*Math.sin(a+q)}`;return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(2.5)}L${x2} ${y2}L${p(-2.5)}" fill="none" stroke="#1b1822" stroke-opacity=".5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x1} ${y1}L${x2} ${y2}M${p(2.5)}L${x2} ${y2}L${p(-2.5)}" fill="none" stroke="#ffcc00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`};
+// i is the step on show, d how far its gesture has gone (0 to 1), all draws the numbered summary.
+function screen(s,P,i,d,all){const o=P[i]||{},did=c=>P.findIndex(q=>q.c===c)<i&&P.some(q=>q.c===c)||(o.c===c&&d>=1)||all&&P.some(q=>q.c===c);
+ const p=[X(s.tap[0]),Y(s.tap[1])],sx=p[0]>330?p[0]-78:p[0]+78,has=c=>P.some(q=>q.c===c),sc=has("dn")?"dn":has("up")?"up":"";
+ const z=did("z")||!has("z")?zoomOf(s):(M()[2].includes("1")?"1":M()[2][0]),left=sc?(did(sc)?0:o.c===sc?1-d:1):0;
+ const seen=did("t")||did("h"),lock=did("h"),panel=!all&&(o.c==="su"&&d>=1||o.c==="tm"||o.c==="nx"),video=did("vd");
+ const nightOn=has("nf")?!did("nf"):s.night==="auto"||s.night==="max";
+ let g=`<rect x="14" y="0" width="462" height="1005" rx="70" fill="#0d0c10"/>`+(video?"":ico.flash(...top3[0],1)+ico.live(...top3[1],s.live==="on"&&(did("lv")||!has("lv")))+(has("lv")&&!did("lv")?`<path d="M230 98l30 30" stroke="#0d0c10" stroke-width="7"/><path d="M230 98l30 30" stroke="#fff" stroke-width="2.6"/>`:"")+(nightOn||has("nf")?ico.moon(...top3[2],nightOn):""));
+ g+=`<svg x="${PX}" y="${PY}" width="${PW}" height="${PH}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${A(s.a)}</svg>`;
+ if(left>0)g+=s.id==="moon"?`<circle cx="${p[0]}" cy="${p[1]}" r="${78+20*left}" fill="#fff" opacity="${.22*left}"/><circle cx="${p[0]}" cy="${p[1]}" r="66" fill="#fff" opacity="${left}"/>`:`<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="${sc==="dn"?"#fff":"#000"}" opacity="${.52*left}"/>`;
+ if(s.id==="backlit")g+=`<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="#ffe9d0" opacity="${.34*(1-left)}"/>`;
+ g+=`<path d="M${PX+PW/3} ${PY}v${PH}M${PX+PW*2/3} ${PY}v${PH}M${PX} ${PY+PH/3}h${PW}M${PX} ${PY+PH*2/3}h${PW}" stroke="#fff" opacity=".3"/>`;
+ if(seen){const sy=p[1]+(sc==="dn"?-34+68*(did("dn")?1:o.c==="dn"?d:0):sc==="up"?34-68*(did("up")?1:o.c==="up"?d:0):0);
+  g+=`<rect x="${p[0]-44}" y="${p[1]-44}" width="88" height="88" fill="none" stroke="#1b1822" stroke-opacity=".4" stroke-width="7"/><rect x="${p[0]-44}" y="${p[1]-44}" width="88" height="88" fill="none" stroke="#ffcc00" stroke-width="4"/>`+(all&&!sc?"":`<path d="M${sx} ${p[1]-62}v124" stroke="#ffcc00" stroke-width="2.5" opacity=".7"/>`+ico.sun(sx,sy,1.25))}
+ if(lock)g+=`<rect x="160" y="172" width="170" height="36" rx="7" fill="#ffcc00"/><text x="245" y="197" text-anchor="middle" font-size="21" font-weight="700" fill="#1b1822">AE/AF LOCK</text>`;
+ if(!s.front&&!did("fc"))g+=M()[2].map(q=>{const on=q===z;return `<circle cx="${zx(q)}" cy="712" r="${on?23:19}" fill="#1b1822" opacity="${on?.85:.45}"/><text x="${zx(q)}" y="719" text-anchor="middle" font-size="19" font-weight="700" fill="${on?"#ffcc00":"#fff"}">${q}${on?"x":""}</text>`}).join("");
+ g+=`<circle cx="88" cy="817" r="27" fill="#2b2a30"/><text x="88" y="826" text-anchor="middle" font-size="27" font-style="italic" font-family="Georgia,serif" fill="${s.id.startsWith("portrait")?"#ffcc00":"#fff"}">f</text><circle cx="405" cy="817" r="27" fill="#2b2a30"/>${ico.dots(...DOTS)}`;
+ const bx=o.c==="b"&&!all?SH[0]-120*d:SH[0];
+ g+=`<circle cx="245" cy="817" r="43" fill="none" stroke="#fff" stroke-width="4" opacity="${bx<240?.4:1}"/><circle cx="${bx}" cy="817" r="37" fill="${video?"#ff3b30":"#fff"}"/>${o.c==="b"&&!all&&d>.95?`<text x="${bx}" y="826" text-anchor="middle" font-size="25" font-weight="700" fill="#1b1822">12</text>`:""}`;
+ g+=`<rect x="125" y="897" width="243" height="54" rx="27" fill="#2b2a30"/><rect x="${video?128:198}" y="901" width="${video?74:97}" height="46" rx="23" fill="#4a4753"/><text x="161" y="931" text-anchor="middle" font-size="17" fill="${video?"#ffcc00":"#fff"}">VIDEO</text><text x="246" y="931" text-anchor="middle" font-size="17" font-weight="600" fill="${video?"#fff":"#ffcc00"}">PHOTO</text><text x="323" y="931" text-anchor="middle" font-size="17" fill="#fff">SIRI</text><circle cx="88" cy="924" r="27" fill="#4a4753"/><circle cx="405" cy="924" r="27" fill="#2b2a30"/><path d="M393 921a13 13 0 0 1 24 -2M417 927a13 13 0 0 1 -24 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+ if(panel){g+=`<rect x="30" y="576" width="430" height="400" rx="44" fill="#34323b"/><rect x="222" y="588" width="46" height="5" rx="2.5" fill="#8d8a96"/>`+PAN.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="37" fill="#17161b"/>${n==="NIGHT MODE"?ico.moon(x,y,0):n==="FLASH"?ico.flash(x,y,1):n==="LIVE"?ico.live(x,y):n==="TIMER"?`<path d="M${x-9} ${y-12}a15 15 0 1 0 9 -3v8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M${x} ${y}l-7 -7" stroke="#fff" stroke-width="2.6"/>`:`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" fill="#fff">${{DEPTH:"f",EXPOSURE:"±",STYLES:"::"}[n]||n}</text>`}${y<900?`<text x="${x}" y="${y+62}" text-anchor="middle" font-size="16" fill="#fff">${n}</text>`:""}`).join("")}
+ if(all){let k=0;const used=[];g+=P.map(q=>{if(q.c==="r"||q.c==="x")return "";k++;if(q.c==="tm"||q.c==="nx")return "";let [x,y]=where(q,s);if(q.c==="t"||q.c==="h"){x-=44;y-=44}else if(q.c==="dn"||q.c==="up"){x+=x>p[0]?30:-30;y=p[1]}else if(q.c==="su"){y-=30}else if(q.c==="z"){y-=38}else if("nf lv".includes(q.c))y+=36;x=Math.max(42,Math.min(448,x));
+   return `<circle cx="${x}" cy="${y}" r="25" fill="#ffcc00" stroke="#1b1822" stroke-width="3"/><text x="${x}" y="${y+10}" text-anchor="middle" font-size="28" font-weight="700" fill="#1b1822">${k}</text>`}).join("")}
+ else if(o.c!=="x"&&o.c!=="r"&&d<1){const [x,y]=where(o,s),near=y>300?y-82:y+82;
+  if(o.c==="dn"||o.c==="up"){const v=o.c==="dn"?1:-1,e=x>p[0]?46:-46;g+=ring(x,p[1]+(o.c==="dn"?-34+68*d:34-68*d),30)+arrow(x+e,p[1]-v*52,x+e,p[1]+v*62)+chip(p[0],p[1]+(p[1]>560?-108:112),o.c==="dn"?"Slide down":"Slide up")}
+  else if(o.c==="b")g+=ring(bx,y,44)+arrow(190-60*d,y,104,y)+chip(150,y-78,"Slide left, hold");
+  else if(o.c==="su")g+=ring(x,y-120*d,40)+arrow(x+96,y-10,x+96,y-130)+chip(x,y-172,"Slide up");
+  else g+=ring(x,y,o.c==="p"||o.c==="k"?50:o.c==="t"||o.c==="h"?40:o.c==="tm"||o.c==="nx"?42:30)+chip(x,o.c==="nx"?y-70:near,o.c==="h"?"Hold":o.c==="k"?"Press, keep still":o.c==="p"?"Press":"Tap")}
+ return `<svg class="stage" id="stage" viewBox="8 72 474 908" role="img" aria-label="${all?"All steps numbered on the camera screen":`Camera screen. ${o.t||""}`}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">${g}</svg>`}
+const pic=(s,c="stage art")=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${A(s.a)}</svg>`;
+const chev=`<svg width="13" height="22" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>`;
+const bar=t=>`<div class="bar"><a href="#home" aria-label="All scenes">${chev}</a><h1>${t}</h1></div>`;
+let cur=null,at=0,prog=0;
+function draw(){const s=cur,P=plan(s),n=P.length,o=P[at],last=at===n;
+ const dots=`<div class="dots" aria-hidden="true">${[...P,0].map((_,i)=>`<i class="${i<=at?"on":""}"></i>`).join("")}</div>`;
+ const stage=last?(s.id==="documents"?pic(s):screen(s,P,n,1,1)):o.c==="r"||o.c==="x"?pic(s):screen(s,P,at,prog);
+ V.innerHTML=`<div class="w one">${bar(s.n)}${dots}<div id="slot">${stage}</div><div class="say" id="say">${last?summary(s,P):words(o)}</div></div><div class="nav"><div class="w"><button class="btn" id="prev">Back</button>${last?`<a class="btn go" href="#home">Done</a>`:`<button class="btn go" id="next">${at===n-1?"See it all together":"Next"}</button>`}</div></div>`;
+ $("prev").onclick=()=>{if(at){at--;prog=0;draw();keep()}else location.hash="home"};
+ if(!last){$("next").onclick=()=>{at++;prog=0;draw();keep();scrollTo(0,0)};hands(s,P,o)}}
+function words(o){const try_={t:"Try it: tap the yellow circle.",h:"Try it: hold the yellow circle.",dn:"Try it: slide the sun and watch the picture.",up:"Try it: slide the sun and watch the picture.",b:"Try it: slide the button.",su:"Try it: slide up."}[o.c]||"";
+ return `<h2>${o.t}</h2>${o.n?`<p>${o.n}</p>`:""}${o.c==="r"?`<p>Do this before you open Camera.</p>`:""}<p class="${prog>=1?"ok":""}" id="fb" role="status">${prog>=1?"That's it.":try_}</p>`}
+function summary(s,P){let k=0;const q=P.filter(o=>o.c!=="r"),L=P.some(o=>o.c==="h"),D=P.some(o=>o.c==="dn"||o.c==="up"),row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:"",g=STEPS[s.id];
+ return `<h2>${s.id==="documents"?"All the steps":"Now open Camera and do these in one go"}</h2><ol class="all">${q.map(o=>`<li><b>${++k}</b><span>${o.t}${o.n?`<small>${o.n}</small>`:""}</span></li>`).join("")}</ol>`
+ +(D||L?`<div class="note"><b>Will it stay?</b><p>${L?"Yes, until you tap the screen again or close Camera.":"Only for this view. If you move or wait, the iPhone sets it again, so tap and slide again."}</p></div>`:"")
+ +(g.no?`<div class="note"><b>Good to know</b><p>${g.no}</p></div>`:"")+`<div class="note"><b>A professional would add</b><p>${s.tip}</p></div>`
+ +(s.noex?"":`<details><summary>Exact values, for a manual camera app</summary><p style="text-wrap:wrap">Apple's Camera on the iPhone 15 can't set these. They are ${s.ok?"checked against light levels and guides":"a starting point, so take a test photo"}.</p><dl style="margin-top:10px">${row("ISO",s.iso)}${row("Shutter",s.sh)}${row("White balance",s.wb)}${row("Exposure",s.ex)}${row("Focus",s.f)}</dl></details>`)}
+const keep=()=>store.set("steps-place",[cur.id,at]);
+// Lets the person practise the gesture on the drawing.
+function hands(s,P,o){const c=o.c;if(c==="r"||c==="x")return;let from=null,hold=0,done=false;const on=(n,f)=>slot.addEventListener(n,f);const slot=$("slot");
+ const pt=e=>{const r=$("stage").getBoundingClientRect(),k=Math.min(r.width/474,r.height/908);return[8+(e.clientX-r.left-(r.width-474*k)/2)/k,72+(e.clientY-r.top-(r.height-908*k)/2)/k]};
+ const set=d=>{prog=d;slot.innerHTML=screen(s,P,at,d);if(d>=1){const f=$("fb");f.className="ok";f.textContent=c==="h"?"That's it. It stays until you tap again.":"That's it.";done=true;from=null;slot.style.touchAction=""}};
+ if("dn up b su h".split(" ").includes(c))slot.style.touchAction="none";
+ on("pointerdown",e=>{if(done)return;const [x,y]=pt(e),w=where(o,s),near=Math.hypot(x-w[0],y-w[1])<("dn up b su".split(" ").includes(c)?110:72);if(!near)return;
+  if("dn up b su".split(" ").includes(c)){from=[x,y];try{slot.setPointerCapture(e.pointerId)}catch{}}
+  else if(c==="h"){hold=setTimeout(()=>set(1),650)}else set(1)});
+ on("pointermove",e=>{if(!from)return;const [x,y]=pt(e),m=c==="dn"?(y-from[1])/90:c==="up"?(from[1]-y)/90:c==="b"?(from[0]-x)/110:(from[1]-y)/110;set(Math.max(0,Math.min(1,m)))});
+ const end=()=>{clearTimeout(hold);if(from&&prog<1)set(0);from=null};on("pointerup",end);on("pointercancel",end);on("contextmenu",e=>e.preventDefault())}
+const SET=[["grid","Turn on Grid and Level","Open Settings, then Camera. The lines help you keep things straight.",[["Grid",1],["Level",1]]],["keep","Leave these two off","In Settings, Camera, Preserve Settings. Then Camera starts fresh each time.",[["Exposure Adjustment",0],["Night Mode",0]]],["ind","Show Flash and Live on the screen","In Settings, Camera, Indicators.",[["Flash",1],["Live Photo",1]]],["flash","Turn the flash off","Open Camera and tap the lightning sign at the top until it has a line through it. Look at it again now and then."]];
+const PAGES={start(){const d=store.get("steps-set",{})||{};return bar("Do this once")+SET.map(x=>`<div class="item"><label><input type="checkbox" id="ck-${x[0]}"${d[x[0]]?" checked":""}><span>${x[1]}</span></label><p>${x[2]}</p>${(x[3]||[]).map(r=>`<div class="fig" role="img" aria-label="${r[0]} ${r[1]?"on":"off"}"><span>${r[0]}</span><i class="${r[1]?"on":""}"></i></div>`).join("")}</div>`).join("")},
+ changes(){return bar("What the iPhone changes back")+`<div class="back2">${[["A tap and the little sun","Last for that view only. Move the phone or wait, and the iPhone sets it again."],["A hold, with AE/AF Lock","Stays until you tap the screen. Use it when nothing may change, like the moon."],["Zoom and VIDEO","Go back to 1x and PHOTO when you open Camera again."],["Night mode","Goes back to automatic when you open Camera again."],["Live","Stays as you left it."],["Flash","Look at the sign at the top each time."]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div><div class="note"><b>So learn the steps first</b><p>Go through them here, then open Camera and do them in one go.</p></div>`},
+ different(){return bar("My screen looks different")+`<div class="back2">${[["iOS 27","The drawings follow this one."],["iOS 26","The six dots are at the top right. Flash, Live and Timer are inside the panel that slides up."],["iOS 17 and 18","A small arrow at the top opens the tools, and they show below the picture."],["Night mode sign","It shows only when it's dark enough. No sign means that there is nothing to turn off."],["A wrong button","Tap it again. You can't break anything."]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div><p style="margin-top:16px">Not sure which one you have? Open Settings, General, About.</p>`},
+ save(){return bar("Keep this on the phone")+`<ol class="all" style="margin-top:14px">${["Open this page in Safari.","Tap the Share button, the square with an arrow. If you don't see it, tap the three dots first.","Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.","Open it once from the new icon while you have internet. After that it works without."].map((x,i)=>`<li><b>${i+1}</b><span>${x}</span></li>`).join("")}</ol>`}};
+const byId=id=>SCENES.find(s=>s.id===id);
+const tile=s=>`<a class="tile" href="#${s.id}"><svg viewBox="0 0 100 100" aria-hidden="true">${A(s.a)}</svg>${s.n}</a>`;
+$("common").innerHTML=COMMON.map(id=>tile(byId(id))).join("");
+function list(){const q=$("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ $("groups").innerHTML=GROUPS.map((g,i)=>{const h=SCENES.filter(s=>s.g===i&&q.every(w=>(s.n+" "+s.k+" "+g).toLowerCase().includes(w)));n+=h.length;return h.length?`<section><h2>${g}</h2><div class="tiles">${h.map(tile).join("")}</div></section>`:""}).join("");
+ $("none").hidden=n>0;$("most").hidden=$("more").hidden=q.length>0;$("once").hidden=q.length>0||ready()}
+const ready=()=>{const d=store.get("steps-set",{})||{};return SET.every(x=>d[x[0]])};
+let y0=0,was="";
+function route(){const id=location.hash.slice(1),s=byId(id);
+ const page=s?"s":PAGES[id]?"p":"";$("home").hidden=!!page;V.hidden=!page;
+ if(s){if(cur!==s){cur=s;prog=0;const k=store.get("steps-place",0);at=Array.isArray(k)&&k[0]===id?Math.min(k[1]|0,plan(s).length):0}draw();scrollTo(0,0)}
+ else{if(was==="s"){store.set("steps-place",0);cur=null}if(page){V.innerHTML=`<div class="w one" style="padding-bottom:60px">${PAGES[id]()}</div>`;scrollTo(0,0)}else{list();if(was)scrollTo(0,y0)}}
+ was=page}
+document.addEventListener("click",e=>{if(e.target.closest("#home a"))y0=scrollY},true);
+V.addEventListener("change",e=>{if(!e.target.id.startsWith("ck-"))return;const d=store.get("steps-set",{})||{};d[e.target.id.slice(3)]=e.target.checked;store.set("steps-set",d)});
+$("find").addEventListener("input",list);$("model").addEventListener("change",()=>store.set("cam-model",$("model").value));
+addEventListener("hashchange",route);
+// Coming back from Camera: open where they were.
+const k0=store.get("steps-place",0);if(!location.hash&&Array.isArray(k0)&&byId(k0[0]))location.replace("#"+k0[0]);
+list();route();
+// Offline copy. Only works where the page is served as a normal website.
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(r=>{$("saverow").hidden=!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
+ navigator.serviceWorker.ready.then(()=>{$("saved").hidden=false});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})}).catch(()=>{})}catch{}
+}</script></body></html>
