@@ -55,6 +55,7 @@ dl{display:grid;grid-template-columns:110px 1fr;margin:0}dt,dd{margin:0;padding:
 .who{display:block;color:var(--soft);font-size:15px;margin-top:2px}.plain{list-style:none;margin:8px 0 0;padding:0}.plain li{padding:12px 0;border-bottom:1px solid var(--line)}
 .tip{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tip svg{display:block;width:84px;border-radius:14px}.tip b{display:block;font-size:19px;line-height:1.25}.tip span{color:var(--soft);font-size:17px;line-height:1.35}
 .trick{grid-template-columns:116px 1fr;align-items:start;padding:14px 0}.trick svg{width:116px}.tip .need{display:block;color:var(--ink);font-size:15px;margin-top:5px}.tip .who{font-size:14px}.trick em{font-style:normal;background:var(--sun);color:#1b1822;border-radius:7px;padding:1px 7px;font-size:14px;font-weight:600;white-space:nowrap}
+.clip>div>.need{display:block}.clip label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.clip label b{flex:1}.clip input{width:28px;height:28px;flex:none;margin:0;accent-color:light-dark(#3a1f52,#cdb2ea)}.clip a{display:inline-block;padding:6px 0 2px;font-size:16px;color:var(--ink)}.clip.done svg{opacity:.4}.rule{background:var(--sun);color:#1b1822}
 .banner{display:block;width:100%;border-radius:20px;margin:4px 0 0}.one h2.h{margin-top:28px;font-size:22px}
 .mv{animation:3.6s ease-in-out infinite}.mv-up{animation-name:mu}.mv-tilt{animation-name:mt}.mv-turn{animation-name:mr}.mv-side{animation-name:ms}.mv-walk{animation-name:mw}.mv-rot{animation-name:mo}
 @keyframes mu{0%,12%{transform:translateY(25px)}80%,100%{transform:translateY(-25px)}}@keyframes mt{0%,12%{transform:translateY(15px)}80%,100%{transform:translateY(-17px)}}@keyframes mr{0%,12%{transform:translateX(-22px)}80%,100%{transform:translateX(22px)}}@keyframes ms{0%,12%{transform:translateX(-14px)}80%,100%{transform:translateX(24px)}}@keyframes mw{0%,12%{transform:scale(1.25)}80%,100%{transform:scale(.72)}}@keyframes mo{0%,20%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
@@ -65,7 +66,7 @@ dl{display:grid;grid-template-columns:110px 1fr;margin:0}dt,dd{margin:0;padding:
 <main class="w">
 <a class="once" id="once" href="#start"><span>Do this once first<small>Four small settings, then you're ready.</small></span></a>
 <section id="go" class="wide"><h2>Where are you going?</h2><div class="tiles" id="places"></div></section>
-<section id="clever"><h2>Clever tricks</h2><div class="rows"><a href="#tricks">See all of them, with pictures</a></div></section>
+<section id="clever"><h2>For fun</h2><div class="rows"><a href="#tricks">Clever tricks</a><a href="#reels">Make a reel, clip by clip</a></div></section>
 <section id="most"><h2>Most used</h2><div class="tiles" id="common"></div></section>
 <div id="groups" class="sm"></div>
 <section id="tips" hidden><h2>Tips and tricks</h2><div id="tiplist"></div></section>
@@ -100,6 +101,7 @@ const road=(f="#4a4d57",m="#ffe17a")=>p("M38 100L48 56h4L62 100z",f)+l("M50 60v5
 const PH=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-10" y="-20" width="20" height="40" rx="4" fill="#1b1822" stroke="#fff" stroke-width="1.6"/><rect x="-7.500" y="-17.500" width="9" height="9" rx="2.600" fill="#4a4753"/><circle cx="-5.200" cy="-15.200" r="1.900" fill="#ffcc00"/><circle cx="-.800" cy="-10.800" r="1.900" fill="#ffcc00"/></g>`;
 const ARR=(a,b,x,y)=>{const t=Math.atan2(y-b,x-a),q=d=>`${x+6*Math.cos(t+d)} ${y+6*Math.sin(t+d)}`,m=`M${a} ${b}L${x} ${y}M${q(2.5)}L${x} ${y}L${q(-2.5)}`;return `<path d="${m}" fill="none" stroke="#1b1822" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${m}" fill="none" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`};
 const GH=(x,y,s)=>`<g opacity=".35">${fig(x,y,s,"#fff","#fff","#fff")}</g>`;
+const BOOT=(x,y,s)=>p(`M${x} ${y}h${12*s}v${13*s}q${10*s} ${1*s} ${11*s} ${8*s}h-${23*s}z`,"#7a4a2a")+r(x-.5*s,y+20*s,24*s,4*s,"#2b1c14",1)+l(`M${x+3*s} ${y+5*s}h${6*s}M${x+3*s} ${y+9*s}h${6*s}`,"#ffd05a",1.4*s);
 const R={
 talltree:()=>bg("#a9d5ea","#d8ecd2")+c(14,60,16,"#5c9a55",.7)+c(90,62,18,"#5c9a55",.7)+p("M0 84q50 -8 100 0v16h-100z","#4d8a45")+p("M36 92q6 -8 7 -30l2 -62h14l2 62q1 22 8 30z","#6b4630")+l("M47 8l-1 70M54 4l1 78","#50321f",1.6)+c(34,4,15,"#3f7d3c")+c(52,-2,18,"#4c9047")+c(72,4,15,"#3f7d3c")+fig(76,68,.6,"#e2483d"),
 lookup:()=>bg("#8fd0f7","#cfeafa")+p("M-4 104L44 46l6 4L16 104z","#6b4630")+p("M104 96L56 48l3 -6L104 78z","#7a5138")+p("M-4 14L44 42l-2 5L-4 34z","#7a5138")+p("M78 -4L54 40l-5 -1L62 -4z","#6b4630")+[[22,26,11],[36,16,10],[80,30,12],[72,64,12],[34,72,11],[24,50,9],[52,78,9],[88,52,8]].map(([x,y,q],i)=>c(x,y,q,i%2?"#4c9047":"#3f7d3c",.92)).join("")+c(50,44,7,"#fff6d8",.8),
@@ -145,6 +147,27 @@ tk_shine:()=>bg("#6fb7cc","#3f8ea8",100)+[[20,30],[60,18],[82,40],[12,64],[40,84
 tk_wipe:()=>`<svg x="0" y="0" width="42" height="100" viewBox="30 0 42 100" preserveAspectRatio="xMidYMid slice">${R.beach()}</svg><svg x="58" y="0" width="42" height="100" viewBox="40 0 42 100" preserveAspectRatio="xMidYMid slice">${R.peaks()}</svg>`+r(37,0,26,100,"#6b4630")+l("M43 0v100M51 0l1 100M58 0l-1 100","#50321f",1.8)+ARR(18,52,34,52)+ARR(68,52,84,52),
 tk_whip:()=>`<svg x="0" y="0" width="100" height="46" viewBox="0 30 100 46" preserveAspectRatio="xMidYMid slice">${R.peaks()}</svg><svg x="0" y="54" width="100" height="46" viewBox="0 40 100 46" preserveAspectRatio="xMidYMid slice">${R.beach()}</svg>`+r(0,46,100,8,"#fff",0,.9)+l("M10 90V10M24 94V20M78 92V14M92 88V8","#fff",3,.55)+ARR(50,84,50,18),
 tk_dolly:()=>R.street()+l("M24 24h52v64h-52z","#ffcc00",2)+ARR(12,12,24,24)+ARR(88,12,76,24)+ARR(8,94,22,86)+ARR(92,94,78,86),
+rl_boots:()=>bg("#9fd6f2","#e8f4ee",44)+p("M0 46l26 -20l22 14l20 -18l32 24v8h-100z","#7f9f86")+r(0,50,100,50,"#b99a6b")+p("M0 50h100v12q-50 10 -100 0z","#6fa55c")+c(12,86,5,"#8d7450")+c(88,92,6,"#8d7450")+r(28,18,12,34,"#2c3350")+r(56,10,12,28,"#2c3350")+BOOT(28,50,1.25)+BOOT(56,37,1.1),
+rl_leaf:()=>bg("#cfe6d0","#8fc188")+el(66,40,26,15,"#2f7a45")+l("M40 42q26 -8 52 -4M56 40l6 -8M66 38l6 -8M60 40l8 8","#bfe0b4",1.4)+p("M0 74q22 -14 40 -24q8 -4 10 0q2 4 -8 10q10 -2 12 2q1 4 -10 8q8 0 8 4q-2 6 -20 10q-14 6 -32 6z","#b97a56"),
+rl_tea:()=>bg("#8cc6ea","#e6f3fa")+p("M-6 70L34 20l16 20l14 -12L108 70z","#6d87a8")+p("M34 20l-10 13l6 -2l4 5l6 -6l5 3z","#fff")+r(0,68,100,32,"#3f8a4a")+r(34,50,30,34,"#f2f0ea",4)+l("M64 56q12 0 12 9t-12 9","#f2f0ea",4)+el(49,51,15,4,"#b5713a")+l("M42 42q-4 -6 0 -11t0 -11M52 42q-4 -6 0 -11t0 -11","#fff",2.4,.85)+p("M20 100q2 -30 16 -34q4 0 2 5l-2 29zM80 100q-2 -30 -16 -34q-4 0 -2 5l2 29z","#b97a56"),
+rl_tracks:()=>bg("#f9cf86","#f3b268",40)+r(0,38,100,62,"#c98f45")+p("M20 100Q40 60 47 38h4Q48 62 40 100zM62 100Q58 62 54 38h4Q72 62 86 100z","#a8722f")+l("M26 92l12 -3M31 80l10 -3M36 68l8 -2M42 56l5 -1M66 92l14 3M63 80l12 3M61 68l9 2M58 56l6 1","#8a5a22",2)+l("M16 38V22","#3d2b1c",2)+el(16,20,14,4,"#4c6a35"),
+safariland:()=>R.elephant(),
+trekwood:()=>`${R.layers()}`+r(0,0,34,100,"#4a3322")+l("M8 0v100M18 0l1 100M27 0l-1 100","#2f2016",2)+p("M34 0q-4 26 0 50t-1 50h-6V0z","#5f4430")+ARR(44,84,66,84),
+rl_startrail:()=>bg("#070b24","#23265a")+[12,20,28,36,44,52,60].map((q,i)=>`<path d="M${50+q*Math.cos(-2.8+i*.5)} ${46+q*Math.sin(-2.8+i*.5)}A${q} ${q} 0 0 1 ${50+q*Math.cos(-1.5+i*.5)} ${46+q*Math.sin(-1.5+i*.5)}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".85" stroke-linecap="round"/><path d="M${50+q*Math.cos(.6+i*.4)} ${46+q*Math.sin(.6+i*.4)}A${q} ${q} 0 0 1 ${50+q*Math.cos(1.8+i*.4)} ${46+q*Math.sin(1.8+i*.4)}" fill="none" stroke="#ffe9a0" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>`).join("")+c(50,46,1.6,"#fff")+p("M0 84q40 -10 100 -2v18h-100z","#05071a")+pine(82,84,1.2,"#05071a"),
+rl_door:()=>bg("#1c1210","#2a1a14")+r(27,14,46,86,"#ffe3a4")+p("M27 74h46l8 26H19z","#e8c98a")+p("M34 74V50l16 -16l16 16v24z","#d8a05a")+p("M44 74V60q6 -8 12 0v14z","#7a4a2a")+l("M24 100V12h52v88","#8a5a3a",5)+el(50,40,34,36,"#fff3c4",.18),
+rl_grass:()=>bg("#ffcf7a","#ef9440")+c(60,34,16,"#fffbe6",.95)+c(60,34,28,"#fff3c4",.4)+Array.from({length:24},(_,i)=>l(`M${i*4.4} 100q${i%2?5:-5} -22 ${i%3*4-3} ${-40-(i*7)%22}`,i%2?"#8a5a1f":"#a8722f",2)).join("")+p("M0 66q20 -12 36 -14q8 -1 8 3q0 3 -8 5q8 0 8 3q0 4 -10 6q-12 8 -34 12z","#7a4630"),
+rl_shadow:()=>bg("#f0c27a","#d99a50")+l("M0 20h100M0 48h100M0 78h100","#c78a40",1.4,.6)+`<g transform="translate(50 96) skewX(-14) scale(1 -1)" opacity=".62">${p("M-9 0l3 40h12l3 -40h-6l-3 26l-3 -26z","#3a2412")}${p("M-10 38h20l-3 26h-14z","#3a2412")}${el(0,72,5,8,"#3a2412")}</g>`+el(42,97,6,3,"#7a4a2a")+el(58,97,6,3,"#7a4a2a"),
+rl_flag:()=>bg("#7cc2ee","#dff1fa")+p("M-4 90L28 48l16 20l16 -28l44 50z","#5b7596")+p("M60 40l-8 14l6 -2l4 5l5 -5l4 3z","#fff")+l("M4 18Q50 40 98 12","#fff",1.2)+[[12,24,"#3f86d6"],[28,29,"#fff4dc"],[44,30,"#e2483d"],[60,28,"#3f8a4a"],[76,22,"#f2b632"]].map(([x,y,f])=>p(`M${x} ${y}l13 -1q-3 9 2 17q-8 -3 -14 1z`,f)).join(""),
+rl_toes:()=>bg("#f0d49a","#e6c684")+p("M0 0h100v44q-14 12 -30 4t-34 6t-36 -4z","#2ba6c6")+l("M0 50q18 12 36 4t34 -6t30 -4","#fff",6,.9)+[[30,1],[56,-1]].map(([x,d])=>p(`M${x-4} 100V72q0 -14 9 -14q9 0 9 14v28z`,"#b97a56")+[0,1,2,3].map(i=>c(x+(d>0?13-i*4.2:-3+i*4.2),57+i*1.6-(i?0:1),i?2.1:3.2,"#c98a64")).join("")).join(""),
+rl_prints:()=>bg("#ffb978","#ffe0b0",30)+r(0,28,100,14,"#1f8fb5")+r(0,40,100,60,"#f0d49a")+[[30,92,1.3],[46,80,1.1],[36,68,.95],[50,59,.8],[43,51,.65],[52,45,.5]].map(([x,y,s])=>el(x,y,4.6*s,6.4*s,"#c79a5a")+c(x,y-8*s,2*s,"#c79a5a")).join("")+c(74,20,8,"#fff0c2"),
+rl_shell:()=>bg("#6fb7cc","#3f8ea8")+l("M6 20h24M60 14h30M12 34h16M70 32h20","#fff",2,.6)+p("M14 100q-6 -34 10 -44q6 -3 8 2l4 12q4 -18 12 -18q6 0 5 10q6 -10 12 -7q5 3 1 12q8 -5 11 -1q3 5 -4 13l-14 21z","#b97a56")+p("M38 66q12 -22 26 0q-13 9 -26 0z","#fff0dc")+l("M51 70l-9 -7M51 70l-4 -12M51 70l4 -12M51 70l9 -7","#d99a70",1.3),
+rl_steps:()=>bg("#c4935f","#a8764a")+l("M0 30h100M0 66h100M30 0v30M72 0v30M12 30v36M56 30v36M88 30v36M34 66v34M76 66v34","#8a5a35",1.8)+[[30,1],[56,-1]].map(([x,d])=>p(`M${x-4} 100V62q0 -14 9 -14q9 0 9 14v38z`,"#b97a56")+[0,1,2,3].map(i=>c(x+(d>0?13-i*4.2:-3+i*4.2),47+i*1.6-(i?0:1),i?2.1:3.2,"#c98a64")).join("")).join("")+p("M22 84h48v16H22z","#f2b632"),
+rl_away:()=>bg("#ffcf7a","#ef9440",60)+c(50,40,15,"#fffbe6",.95)+c(50,40,26,"#fff3c4",.45)+p("M0 60q24 -10 50 -6t50 4v42H0z","#a8722f")+p("M30 100Q48 76 48 56h5q2 20 20 44z","#ffdf9a")+fig(50,46,.8,"#7a3f5a","#5a3626","#3a2412")+p("M46 72l-8 18h14l3 -18z","#6b4520",.5),
+rl_dusk:()=>R.gopuram()+r(0,0,100,100,"#1a1440",0,.62)+[[42,69],[50,69],[58,69],[44,59],[56,59]].map(([x,y])=>c(x,y,2,"#ffd46b")).join("")+c(82,16,4,"#fff6dc"),
+rl_hand:()=>bg("#6fb7cc","#3f8ea8")+l("M6 20h24M60 14h30M12 34h16M70 32h20M30 26q20 12 44 0M26 48q26 14 52 0","#fff",2,.6)+p("M14 100q-4 -30 10 -46l6 -22q3 -5 6 0l0 20l4 -26q3 -5 6 0l-1 26l6 -24q4 -4 6 1l-4 26l8 -16q5 -3 5 3l-8 28q-2 18 -12 30z","#b97a56"),
+rl_leafreveal:()=>R.fall()+p("M0 100V0h30Q58 40 36 100z","#2f7a45")+l("M4 0Q40 44 16 100M14 24l16 -4M20 44l18 -2M20 64l18 4","#5fa860",2)+ARR(62,50,44,50)+"",
+rl_fallperson:()=>R.fall()+fig(80,64,.55,"#e2483d"),
+rl_drops:()=>bg("#8fc188","#4d8a45")+el(50,54,52,24,"#2f7a45")+l("M0 56q50 -8 100 -4M30 54l10 -14M52 52l10 -14M44 54l12 16M66 52l10 14","#6fb97a",1.6)+[[34,50,6],[56,62,7.5],[70,46,5],[48,40,3.6],[22,60,4]].map(([x,y,q])=>c(x,y,q,"#d8f1fa",.85)+c(x-q*.3,y-q*.3,q*.28,"#fff")).join(""),
 sunset:()=>bg("#3d3a7c","#ff9a4d",68)+c(46,58,13,"#ffe08a")+c(46,58,20,"#ffd06a",.3)+r(0,64,100,36,"#6d3a5e")+[68,74,81,89].map((y,i)=>r(38-i*3,y,16+i*6,2,"#ffc46b",1,.8)).join("")+p("M66 66q8 -34 9 -40q1 8 -3 40z","#241a2b")+p("M75 28q-12 -4 -17 5q9 -2 17 -5zM75 28q12 -5 17 4q-9 -2 -17 -4zM75 28q-2 -9 -11 -10q5 5 11 10zM75 28q5 -9 13 -8q-6 4 -13 8z","#241a2b"),
 golden:()=>bg("#ffd98a","#f5a34a")+c(80,30,11,"#fff2c0")+c(80,30,20,"#fff2c0",.35)+p("M0 74q30 -12 100 -4v30h-100z","#8c5a2b")+fig(40,46,1.05,"#fff4dc","#a5683f")+p("M40 80l-24 12h8z","#5c3818",.5),
 sky:()=>bg("#1f7fd6","#8fd0f7")+cloud(24,32,1.3)+cloud(58,54,1,"#fff",.9)+p("M0 88q30 -8 60 -2t40 -2v16h-100z","#3f8f4d"),
@@ -538,7 +561,7 @@ const PLACES=[
  ph:["trail","small-person","tall-tree","tall-part","tree-up","trek-forest","fog","summit","camp"],vd:["v-walk","v-reveal","v-story"],
  tr:[["Be at your viewpoint before sunrise. The best light on the peaks lasts only 15 to 20 minutes.","The Everest Holiday, trek company"],["Photograph the small moments too: tea, boots, steam, tired faces.","Trek Up India"],["Take three of each place: the whole view, a person, one small thing.","Victor Aerden, photographer"],["Use the path or a stream as a line that leads into the picture.","Cloudline, hiking guide"]],
  no:[NOZOOM,"Under thick trees it's darker than it looks. Moving people can blur."]},
-{id:"safari",n:"Safari",a:"elephant",k:"jungle tiger wildlife jeep animals national park",go:"Ask the driver to stop and switch the engine off. Wipe the lens often, dust makes every photo soft. Stay in the jeep.",
+{id:"safari",n:"Safari",a:"elephant",k:"jungle tiger wildlife jeep animals national park",rule:"In India's tiger reserves, phones are not allowed in the main safari zone. The Supreme Court ordered this in November 2025. Bandipur, BRT Hills and MM Hills keep phones in lockers at the gate. A separate camera is usually fine. Ask when you book.",go:"Ask the driver to stop and switch the engine off. Wipe the lens often, dust makes every photo soft. Stay in the jeep.",
  ph:["safari-wide","safari-near","safari-run","safari-sunset","car-window","birds","binoculars"],vd:["v-animal","v-story"],
  tr:[["Sit low. From the roof, animals look small.","Finding the Universe, travel photographers"],["Rest the phone on a small bag of rice or sand.","SafariSync"],["Photograph wider than you need and cut the edges off later.","Travel More With Nat"],["Don't push the driver to go closer. Calm animals make better photos.","Foot Slopes Tours"]],
  no:[NOZOOM,"Birds and faraway cats need a real camera, or a guide with a telescope.","From a moving jeep almost everything blurs. Wait for a stop."]},
@@ -558,7 +581,7 @@ const PLACES=[
  ph:["wet-sand","waves","beach","dark-shape","sunrise-sunset","wide-view"],vd:["v-still","v-slow","v-clouds"],
  tr:[["Go at low tide. More wet sand makes a bigger mirror.","Mobile Lens Mastery"],["One thing is enough: a shell, a chair, one line of footprints.","Ron Foster"],["Take the day in order: arriving, setting up, the fun, the sunset.","Ron Foster"],["Put the horizon near the top or the bottom third, not across the middle.","Ron Foster"]],
  no:["At noon, sand and faces are too bright. Use shade or come back later.","Sea water harms the phone, even though it's water resistant."]},
-{id:"temple",n:"Temples",a:"gopuram",k:"mandir gopuram church mosque monument",go:"Look for the photo sign, or ask. Some temples don't allow phones at all, like Tirumala, Madurai Meenakshi and Puri. No flash.",
+{id:"temple",n:"Temples",a:"gopuram",k:"mandir gopuram church mosque monument",go:"Look for the photo sign, or ask. Some temples don't allow phones at all, like Tirumala, Madurai Meenakshi, Puri and Kedarnath. No flash.",
  ph:["tall-tower","tall-part","corridor","carvings","temples","diyas","candid"],vd:["v-tilt","v-lamps","v-still"],
  tr:[["Go early or late, outside the main prayer hours.","The India Tourism"],["Choose pillars, doors and carvings, not people who are praying.","The India Tourism"],["Stand in the exact middle, so both sides match.","iPhone Photography School"],["Photograph the tower with a person at its foot. It shows the size.","Smartphone Photography Training"]],
  no:["Inside it's dark. Hold still for a second or two, or lean on a pillar.","It can't keep both a dark hall and a bright doorway. Choose one."]},
@@ -609,6 +632,81 @@ const HM="Hit or miss",TRICKS=[["trek","On a trek",[
 ["tk_wipe","Jump from place to place","Move past a tree until it fills the screen, then stop. At the next place, start behind another tree. Put the two clips together and it looks like one walk. Your hand over the lens works too.","A video app to join clips","","Digital Camera World, iDrop News"],
 ["tk_whip","The quick swipe up","At the end of a clip, tilt the phone up fast. Start the next clip with the same fast tilt. Cut where both are blurred, and you seem to fly to the next place.","A video app to join clips",HM,"JOBY"],
 ["tk_dolly","Make the background rush in","Film a friend at 1x. Walk back slowly on flat ground while you zoom in, so your friend stays the same size. It takes practice.","A friend",HM,"Backlight"]]]];
+
+// Reel plans. [drawing, what to film, seconds to keep, how, how to do it alone, scene with the steps]
+const REELS=[
+{id:"trek",n:"From boots to the top",a:"rl_boots",sum:19,text:"The name of the trek, and the hours it took",snd:"Boots on stones, wind, breathing.",
+ w:"Stand still before you film a view, and stay three big steps away from any edge. Never walk backwards.",
+ c:[["bigpeak","The best view of the day",2,"Your friend walks into the picture and stops. This goes first, so people keep watching.","Lean the phone on a rock, press record, then walk in.",""],
+ ["rl_boots","Boots on the path",2,"Hold the phone upside down, close to the ground. Let the boots walk past.","Lean it on a stone and walk past it.",""],
+ ["rl_leaf","A hand on a leaf or a rock",2,"Go close, and stay still.","One hand films, the other touches.",""],
+ ["trail","Walking behind your friend",3,"Follow at the same speed, knees soft.","Film only the path in front of you.","v-walk"],
+ ["rl_tea","A rest",2,"Tea, a tired smile, steam.","",""],
+ ["trekwood","Out from behind a tree",4,"Start behind the trunk, step slowly sideways until the view opens.","","v-reveal"],
+ ["shape","Small person, big view",4,"Your friend sits still. You stay still too.","Lean the phone on a rock and sit with your back to it.","small-person"]]},
+{id:"safari",n:"A morning in the wild",a:"elephant",sum:20,text:"The name of the park",snd:"Birds and the engine. Nobody talks.",
+ w:"Tiger reserves in India don't allow phones in the main safari zone. There, film only the gate, the camp and your faces before and after. Anywhere else, stay in the jeep, stay quiet, and never ask the driver to go closer.",
+ c:[["lion","The best animal moment",3,"This goes first. Rest your elbows on the door.","","v-animal"],
+ ["fog","Mist at sunrise",2,"The grass, or the sign at the gate.","",""],
+ ["rl_tracks","Tracks in the dust",2,"From the jeep, while it stands still.","",""],
+ ["bino","A friend with binoculars",2,"Film the face, not the animal.","Film the driver's hat or your own hands.",""],
+ ["safariland","A small animal in a wide land",4,"Don't zoom. Hold still for 10 seconds.","","safari-wide"],
+ ["deer","It walks out of the picture",4,"Don't follow it. Keep filming the empty place for 3 seconds.","",""],
+ ["giraffe","The last light",3,"A tree or an animal, dark against the sky.","","safari-sunset"]]},
+{id:"night-sky",n:"From dusk to stars",a:"tk_tent",sum:20,text:"One line, like: no lights for 50 km",snd:"Crickets, the fire, the zip of the tent.",
+ w:"Set everything up while it's still light. Keep your torch away from other people's eyes, and don't walk around while you film.",
+ c:[["stars","Your best star photo",3,"Photos count as clips too. This goes first.","","stars"],
+ ["sunset","The sun goes down",3,"Lean the phone on something and choose TIME-LAPSE. Leave it for 15 minutes.","","v-clouds"],
+ ["tk_tent","The tent lights up",2,"Film at dusk, not in the dark. Someone switches on a lamp inside.","Lean the phone on a rock and go in yourself.",""],
+ ["fire","Faces at the fire",2,"Stay close, so that the fire lights them.","Film your hands at the fire.",""],
+ ["nightperson","A person under the stars",3,"A Night mode photo. Nobody moves until it's done.","Use the timer.","night-person"],
+ ["rl_startrail","The sky turns",4,"Phone on a tripod, TIME-LAPSE, at least 30 minutes, with a power bank. On the iPhone 15 you may see only the brightest stars.","",""],
+ ["rl_door","Morning",3,"Open the tent from inside and let the light in.","",""]]},
+{id:"golden",n:"The last hour of light",a:"glow",sum:20,text:"The time, like 6:12 pm",snd:"Leave the sound of the place, with quiet music over it.",
+ w:"Don't look into the sun for long, and don't leave the phone lying in hot sun.",
+ c:[["shape","A dark shape in front of the sun",3,"Your friend turns slowly. This goes first.","Lean the phone on something and stand 5 big steps away.","dark-shape"],
+ ["golden","The whole place",2,"Hold still.","",""],
+ ["rl_grass","A hand through the grass",2,"Keep the sun behind the hand.","One hand films, the other moves.",""],
+ ["glow","Light in the hair",3,"Your friend looks to the side, then to you.","Turn the phone around, and turn your head slowly.","glow"],
+ ["rl_shadow","Your long shadow walks",2,"Film the ground in front of you.","",""],
+ ["sunset","The sun sinks",4,"Lean the phone on something and choose TIME-LAPSE.","","v-clouds"],
+ ["rl_away","Walking away into the light",4,"Your friend walks away from you. You don't follow.","Lean the phone low, press record and walk away.",""]]},
+{id:"mountain",n:"Small me, big mountain",a:"tk_big",sum:20,text:"The name and the height",snd:"Wind, but turn your back to it.",
+ w:"Film from the car only as a passenger. Stop well before an edge, then take out the phone.",
+ c:[["tk_big","A tiny person, a huge peak",3,"Go far back and tap 2x. This goes first.","Lean the phone on a wall and walk into the picture.","small-person"],
+ ["car","The road up",2,"Through the side window, as a passenger. Hold the phone close to the glass.","","car-window"],
+ ["layers","Slowly across the peaks",4,"Turn from your waist, slower than you think.","","v-turn"],
+ ["rl_tea","Hands around a hot cup",2,"Go close, with the mountain behind.","",""],
+ ["peaks","Clouds race past",3,"Lean the phone on something and choose TIME-LAPSE for 10 minutes.","","v-clouds"],
+ ["rl_flag","Something in the wind",2,"A scarf, a flag, hair.","",""],
+ ["trekwood","The view opens",4,"Step out from behind a rock or a hut.","","v-reveal"]]},
+{id:"beaches",n:"From toes to sunset",a:"rl_toes",sum:20,text:"The name of the beach",snd:"Waves. They need no music.",
+ w:"Keep your back away from the sea, and stay off wet rocks. Watch for red flags. Put the phone in a pouch near the water.",
+ c:[["rl_toes","A wave runs over your feet",3,"Choose SLO-MO and hold the phone low. This goes first.","","v-slow"],
+ ["beach","An empty beach, then you",3,"Film the empty beach. Your friend walks in after 5 seconds.","Lean the phone on your bag and walk in.",""],
+ ["rl_prints","Footprints",2,"Walk slowly beside them, phone low.","",""],
+ ["rl_shell","A shell in a hand",2,"Go close. Let a little water run over it.","One hand films, the other holds it.",""],
+ ["wave","A wave breaks",3,"SLO-MO again, from dry sand.","","v-slow"],
+ ["mirror","Walking on the mirror",3,"Just after a wave, hold the phone close to the wet sand.","Lean it on a shoe and walk past.","wet-sand"],
+ ["sunset","The sun touches the sea",4,"Hold still until it's gone.","","v-still"]]},
+{id:"temple",n:"From the door to the lamp",a:"rl_door",sum:20,text:"The name of the temple, and its age if you know it",snd:"One bell. Keep it louder than the music.",
+ w:"Ask first. Kedarnath and some others don't allow phones at all. Film stone and light, not people who are praying. No dancing or jokes in there.",
+ c:[["rl_door","Out of the dark, into the light",3,"Walk slowly through a door into the courtyard. This goes first.","","v-walk"],
+ ["gopuram","The tower, from the top down",3,"Start at the top and tilt down until you see people.","","v-tilt"],
+ ["rl_steps","Bare feet on stone",2,"Only your own or your friend's.","",""],
+ ["carve","A carving",2,"Go close and move slowly sideways.","","carvings"],
+ ["corridor","The long corridor",4,"Stay exactly in the middle and walk slowly.","","corridor"],
+ ["diya","A lamp or a bell",3,"Hold your finger on the flame until you see AE/AF Lock.","","v-lamps"],
+ ["rl_dusk","The temple in the evening",3,"From outside, very still.","","v-still"]]},
+{id:"water",n:"Hear it before you see it",a:"rl_leafreveal",sum:20,text:"The name, and how long the walk is",snd:"Let the water start before the picture does.",
+ w:"Wet rocks are slippery, and water can rise fast after rain. Some waterfalls are closed in the monsoon, so check first. Film from the bank, not from the middle.",
+ c:[["rl_leafreveal","Push a leaf away",3,"A big leaf hides the waterfall. Move it slowly to the side. This goes first.","One hand films, the other moves the leaf.",""],
+ ["rl_boots","The path there",2,"Feet, roots, mud.","Lean the phone on a stone and walk past.",""],
+ ["splash","Water over stones",3,"Choose SLO-MO and go close, but keep the lens dry.","","v-slow"],
+ ["rl_hand","A hand in the water",2,"Let the water run through the fingers.","One hand films, the other is in the water.",""],
+ ["fall","From the pool to the top",4,"Tilt up slowly.","","v-tilt"],
+ ["rl_fallperson","You, very small",4,"Your friend stands still on the bank. You stay still too.","Lean the phone on a dry rock and walk in.",""],
+ ["rl_drops","Drops on a leaf",2,"Go close and tap a drop.","",""]]}];
 
 const $=i=>document.getElementById(i),V=$("view");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -712,31 +810,40 @@ const PAGES={start(){const d=store.get("steps-set",{})||{};return bar("Do this o
  different(){return bar("My screen looks different")+`<div class="back2">${[["iOS 27","The drawings follow this one."],["iOS 26","The six dots are at the top right. Flash, Live and Timer are inside the panel that slides up."],["iOS 17 and 18","A small arrow at the top opens the tools, and they show below the picture."],["Night mode sign","It shows only when it's dark enough. No sign means that there is nothing to turn off."],["A wrong button","Tap it again. You can't break anything."]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div><p style="margin-top:16px">Not sure which one you have? Open Settings, General, About.</p>`},
  video(){return bar("Before your first video")+[["Choose 4K at 30","In Settings, Camera, Record Video. It's sharper, and takes more space on the phone."],["Turn on Lock White Balance","On the same page. The colours then don't change while you film."],["Leave Enhanced Stabilization on","On the same page, if the phone shows it. It takes out small shakes."],["Hold the phone sideways","For scenery it fills a TV or laptop. Upright is for tall things and phone screens."],["Stay at 1x, move your feet instead","Zooming while you film looks shaky."],["Mind the sound","Don't talk. Turn your back to the wind, so it doesn't roar in the video."],["Count to 10","Stay still at the start and at the end. Very short clips feel nervous."]].map((x,i)=>`<div class="item"><label><b class="num">${i+1}</b><span>${x[0]}</span></label><p>${x[1]}</p></div>`).join("")+`<section class="sm" style="padding-top:26px"><h2>Then try these</h2><div class="tiles">${SCENES.filter(s=>s.g===12).map(tile).join("")}</div></section>`},
  better(){return bar("Small things that help")+TIPS.map(([h,a])=>`<h2 class="h">${h}</h2>${a.map(tipRow).join("")}`).join("")},
+ reels(){return bar("Make a reel")+`<p>Each plan has 7 clips and makes about 20 seconds. Tick a clip when you have it.</p><section class="sm" style="padding-top:16px"><div class="tiles">${REELS.map(x=>`<a class="tile" href="#reel-${x.id}"><svg viewBox="0 0 100 100" aria-hidden="true">${A(x.a)}</svg>${PLACES.find(q=>q.id===x.id).n}</a>`).join("")}</div></section><h2 class="h">The same for every reel</h2>`+rowsOf([["Hold the phone upright","A reel fills the whole phone screen."],["Film 10 seconds, keep 2 to 4","Stay still at the start and at the end. You cut it later."],["Start with your best clip","People decide in the first 3 seconds. Then tell it from the beginning."],["Mix far, near and people","The whole place, one small thing, someone doing something."],["Alone?","Lean the phone on a rock, a bag or a shoe. Press record, wait 5 seconds, then walk into the picture."],["Skip what you can't do by hand","Flying shots need a drone. A slow turn from a viewpoint looks good too."]])+`<div class="rows" style="margin-top:14px"><a href="#join">Put the clips together</a></div><p class="who" style="margin-top:14px">These plans are put together from what Get Out with Reccy, Vyra, Scrptly, Cicerone, JOBY, Adorama, Zhiyun and Light Stalking teach.</p>`},
+ join(){return bar("Put the clips together")+`<p style="margin-top:6px">Edits is Instagram's own free app. It leaves no mark on the video. You need an Instagram account.</p>`+rowsOf([["Open Edits and sign in","Get it from the App Store first."],["Tap Project, then the plus","Choose your clips in the order of the plan, then tap Add."],["Cut every clip","Tap a clip and drag its ends in, until only the best 2 to 4 seconds are left."],["Listen","Keep the real sound. Under Audio you can add quiet music."],["Write one line on the first clip","The name of the place is enough."],["Tap Export","Save it on the phone, or open it in Instagram. Nothing goes online until you share it."]])+`<div class="note"><b>Keep it simple</b><p>Hard cuts look best. Use one special change at most, like a hand over the lens.</p></div>`},
  tricks(){return bar("Clever tricks")+`<p>Fun to try. Where it says hit or miss, it works only some of the time, so take several.</p>`+TRICKS.map(([,h,a])=>`<h2 class="h">${h}</h2>${a.map(trickRow).join("")}`).join("")},
  save(){return bar("Keep this on the phone")+`<ol class="all" style="margin-top:14px">${["Open this page in Safari.","Tap the page menu beside the address, then <strong>Share</strong>. Some phones show the Share square with an arrow right away.","Scroll down and tap <strong>Add to Home Screen</strong>.","Turn on <strong>Open as Web App</strong>, then tap <strong>Add</strong>.","Open it once from the new icon while you have internet. After that it works without."].map((x,i)=>`<li><b>${i+1}</b><span>${x}</span></li>`).join("")}</ol>`}};
 const tipRow=([a,t,l])=>`<div class="tip"><svg viewBox="0 0 100 100" aria-hidden="true">${A(a)}</svg><div><b>${t}</b><span>${l}</span></div></div>`;
 const trickRow=([a,t,l,n,h,w])=>`<div class="tip trick"><svg viewBox="0 0 100 100" aria-hidden="true">${A(a)}</svg><div><b>${t}</b><span>${l}</span>${n||h?`<span class="need">${n?"You need: "+n.charAt(0).toLowerCase()+n.slice(1)+". ":""}${h?`<em>${h}</em>`:""}</span>`:""}<span class="who">Shown by ${w}</span></div></div>`;
+const rowsOf=a=>a.map((x,i)=>`<div class="item"><label><b class="num">${i+1}</b><span>${x[0]}</span></label><p>${x[1]}</p></div>`).join("");
+const got=id=>store.get("reel-"+id,{})||{};
+function reelPage(q){const d=got(q.id);return bar(PLACES.find(x=>x.id===q.id).n+" reel")+`<h2 class="h" style="margin-top:6px">${q.n}</h2><p>7 clips, about ${q.sum} seconds. Hold the phone upright and film 10 seconds each time.</p><div class="note"><b>Take care</b><p>${q.w}</p></div>`
+ +q.c.map(([a,t,n,l,al,s],i)=>`<div class="tip trick clip${d[i]?" done":""}"><svg viewBox="0 0 100 100" aria-hidden="true">${A(a)}</svg><div><label><b>${i+1}. ${t}</b><input type="checkbox" id="rl-${i}" aria-label="Filmed clip ${i+1}"${d[i]?" checked":""}></label><span>${l}</span>${al?`<span class="need">Alone: ${al.charAt(0).toLowerCase()+al.slice(1)}</span>`:""}<span class="need"><em>Keep ${n} seconds</em></span>${s?`<a href="#${s}">Show me the steps</a>`:""}</div></div>`).join("")
+ +`<div class="note"><b>Sound</b><p>${q.snd}</p></div><div class="note"><b>One line of text</b><p>${q.text}.</p></div><div class="rows" style="margin-top:14px"><a href="#join">Put the clips together</a></div><button class="btn" id="again" style="width:100%;margin-top:16px">Untick all</button>`}
 const byId=id=>SCENES.find(s=>s.id===id);
 const tile=s=>`<a class="tile" href="#${s.id}"><svg viewBox="0 0 100 100" aria-hidden="true">${A(s.a)}${s.g===12?`<circle cx="80" cy="80" r="13" fill="#1b1822" fill-opacity=".72"/><path d="M76 73.500l11 6.500l-11 6.500z" fill="#fff"/>`:""}</svg>${s.n}</a>`;
 const crop=(a,c="")=>`<svg${c} viewBox="0 18 100 62" aria-hidden="true">${A(a)}</svg>`,ptile=q=>`<a class="tile" href="#${q.id}">${crop(q.a)}${q.n}</a>`;
 $("places").innerHTML=PLACES.map(ptile).join("");
 function placePage(q){back="home";const T=(h,a)=>a.length?`<section class="sm"><h2>${h}</h2><div class="tiles">${a.map(i=>tile(byId(i))).join("")}</div></section>`:"";
- return bar(q.n)+crop(q.a,' class="banner"')+`<div class="note"><b>Before you go</b><p>${q.go}</p></div>`+T("Photos to take",q.ph)+T("Videos to try",q.vd)+(TRICKS.filter(x=>x[0]===q.id).map(x=>`<h2 class="h">Clever tricks</h2>${x[2].map(trickRow).join("")}`).join(""))
+ return bar(q.n)+crop(q.a,' class="banner"')+(q.rule?`<div class="note rule"><b>Phones on safari</b><p>${q.rule}</p></div>`:"")+`<div class="note"><b>Before you go</b><p>${q.go}</p></div><div class="rows" style="margin-top:10px"><a href="#reel-${q.id}">Make a reel here, clip by clip</a></div>`+T("Photos to take",q.ph)+T("Videos to try",q.vd)+(TRICKS.filter(x=>x[0]===q.id).map(x=>`<h2 class="h">Clever tricks</h2>${x[2].map(trickRow).join("")}`).join(""))
  +`<h2 class="h">Tips from people who do this a lot</h2><ul class="plain">${q.tr.map(x=>`<li>${x[0]}<span class="who">${x[1]}</span></li>`).join("")}</ul><h2 class="h">What the phone can't do here</h2><ul class="plain">${q.no.map(x=>`<li>${x}</li>`).join("")}</ul>`+(q.vd.length?`<div class="rows" style="margin-top:14px"><a href="#video">Before your first video</a></div>`:"")}
 $("common").innerHTML=COMMON.map(id=>tile(byId(id))).join("");
 function list(){const q=$("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
  $("groups").innerHTML=GROUPS.map((g,i)=>{const h=SCENES.filter(s=>s.g===i&&q.every(w=>(s.n+" "+s.k+" "+g).toLowerCase().includes(w)));n+=h.length;return h.length?`<section><h2>${g}</h2><div class="tiles">${h.map(tile).join("")}</div></section>`:""}).join("");
- const hp=PLACES.filter(x=>q.every(w=>(x.n+" "+x.k).toLowerCase().includes(w)));$("places").innerHTML=hp.map(ptile).join("");$("go").hidden=!hp.length;n+=hp.length;const tp=q.length?TIPS.flatMap(x=>x[1].map(y=>[x[0],y])).filter(([h,y])=>q.every(w=>(h+" "+y[1]+" "+y[2]).toLowerCase().includes(w))).map(x=>x[1]):[],tr=q.length?TRICKS.flatMap(x=>x[2].map(y=>[x[1],y])).filter(([h,y])=>q.every(w=>(h+" trick "+y[1]+" "+y[2]+" "+y[3]).toLowerCase().includes(w))).map(x=>x[1]):[];$("tiplist").innerHTML=tp.map(tipRow).join("")+tr.map(trickRow).join("");$("tips").hidden=!(tp.length+tr.length);n+=tp.length+tr.length;
+ const hp=PLACES.filter(x=>q.every(w=>(x.n+" reel reels "+x.k).toLowerCase().includes(w)));$("places").innerHTML=hp.map(ptile).join("");$("go").hidden=!hp.length;n+=hp.length;const tp=q.length?TIPS.flatMap(x=>x[1].map(y=>[x[0],y])).filter(([h,y])=>q.every(w=>(h+" "+y[1]+" "+y[2]).toLowerCase().includes(w))).map(x=>x[1]):[],tr=q.length?TRICKS.flatMap(x=>x[2].map(y=>[x[1],y])).filter(([h,y])=>q.every(w=>(h+" trick "+y[1]+" "+y[2]+" "+y[3]).toLowerCase().includes(w))).map(x=>x[1]):[];$("tiplist").innerHTML=tp.map(tipRow).join("")+tr.map(trickRow).join("");$("tips").hidden=!(tp.length+tr.length);n+=tp.length+tr.length;
  $("none").hidden=n>0;$("most").hidden=$("clever").hidden=$("more").hidden=q.length>0;$("once").hidden=q.length>0||ready()}
 const ready=()=>{const d=store.get("steps-set",{})||{};return SET.every(x=>d[x[0]])};
-let y0=0,py=0,was="",lastq="";
-function route(){const id=location.hash.slice(1),s=byId(id),q=PLACES.find(x=>x.id===id);
- const page=s?"s":PAGES[id]||q?"p":"";if(!s&&id!=="video")back="home";$("home").hidden=!!page;V.hidden=!page;
+let y0=0,py=0,was="",lastq="",prev="",from={};
+function route(){const id=location.hash.slice(1),s=byId(id),q=PLACES.find(x=>x.id===id),rl=REELS.find(x=>"reel-"+x.id===id);
+ const page=s?"s":PAGES[id]||q||rl?"p":"";if(!s&&id!=="video")back="home";
+ if(rl){if(prev===rl.id||prev==="reels")from[id]=prev;back=from[id]||"reels"}if(id==="join"){if(prev.startsWith("reel"))from.join=prev;back=from.join||"reels"}prev=id;$("home").hidden=!!page;V.hidden=!page;
  if(s){if(cur!==s){cur=s;prog=0;const k=store.get("steps-place",0);at=Array.isArray(k)&&k[0]===id?Math.min(k[1]|0,plan(s).length):0}draw();scrollTo(0,0)}
- else{if(was==="s"){store.set("steps-place",0);cur=null}if(page){V.innerHTML=`<div class="w one" style="padding-bottom:60px">${q?placePage(q):PAGES[id]()}</div>`;scrollTo(0,q&&was==="s"&&lastq===id?py:0);if(q||id==="video")back=lastq=id}else{list();if(was)scrollTo(0,y0)}}
+ else{if(was==="s"){store.set("steps-place",0);cur=null}if(page){V.innerHTML=`<div class="w one" style="padding-bottom:60px">${rl?reelPage(rl):q?placePage(q):PAGES[id]()}</div>`;scrollTo(0,(q||rl)&&was==="s"&&lastq===id?py:0);if(q||rl||id==="video")back=lastq=id}else{list();if(was)scrollTo(0,y0)}}
  was=page}
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.closest("#home"))y0=scrollY;else if(!cur)py=scrollY},true);
-V.addEventListener("change",e=>{if(!e.target.id.startsWith("ck-"))return;const d=store.get("steps-set",{})||{};d[e.target.id.slice(3)]=e.target.checked;store.set("steps-set",d)});
+V.addEventListener("click",e=>{if(e.target.id!=="again")return;const k=location.hash.slice(6);store.set("reel-"+k,{});V.querySelectorAll(".clip input").forEach(x=>{x.checked=false;x.closest(".clip").classList.remove("done")});scrollTo(0,0)});
+V.addEventListener("change",e=>{const t=e.target;if(t.id.startsWith("rl-")){const k=location.hash.slice(6),d=got(k);d[t.id.slice(3)]=t.checked;store.set("reel-"+k,d);t.closest(".clip").classList.toggle("done",t.checked);return}if(!e.target.id.startsWith("ck-"))return;const d=store.get("steps-set",{})||{};d[e.target.id.slice(3)]=e.target.checked;store.set("steps-set",d)});
 $("find").addEventListener("input",list);$("model").addEventListener("change",()=>store.set("cam-model",$("model").value));
 addEventListener("hashchange",route);
 // Coming back from Camera: open where they were.
